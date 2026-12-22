@@ -1,1 +1,275 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jeron Beteng Smart Corridor — Dashboard &amp; Web GIS</title>
+
+  <!-- Library Eksternal -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS Lokal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigasi Atas -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-landmark-dome"></i></div>
+      <div class="brand-text">
+        <b>Jeron Beteng Smart Corridor</b>
+      </div>
+    </div>
+    <div class="view-switch">
+      <button class="view-btn active" id="btnViewDash"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+      <button class="view-btn" id="btnViewMap"><i class="fa-solid fa-map-location-dot"></i> Peta GIS</button>
+    </div>
+  </header>
+
+  <!-- Tampilan Dashboard -->
+  <main id="dashboardView" class="view-container active">
+    <div class="dash-inner">
+      <section class="hero">
+        <div>
+          <span class="hero-tag"><i class="fa-solid fa-leaf"></i> Low Emission Zone Pilot • Yogyakarta</span>
+          <h1>Kawasan Heritage Jeron Beteng</h1>
+          <p>Sistem informasi terpadu kawasan cagar budaya dan petunjuk navigasi</p>
+        </div>
+        <button class="btn-cta" id="btnHeroOpenMap"><i class="fa-solid fa-location-arrow"></i> Buka Peta &amp; Navigasi</button>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Rata-rata PM2.5</div>
+          <div class="kpi-val">23,8 <span class="kpi-unit">µg/m³</span></div>
+          <div class="kpi-sub">Ring 1 Inti: 11–14 µg/m³</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Halte Heritage </div>
+          <div class="kpi-val">4 <span class="kpi-unit">titik</span></div>
+          <div class="kpi-sub">Akses via QRCode</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Bus Stop Ring Luar</div>
+          <div class="kpi-val">6 <span class="kpi-unit">simpul</span></div>
+          <div class="kpi-sub">Terminal Ngabean • Halte Senopati • dll</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Jalur Pejalan Kaki</div>
+          <div class="kpi-val">10 <span class="kpi-unit">rute</span></div>
+          <div class="kpi-sub">Rute tercepat </div>
+        </div>
+      </section>
+
+      <section class="dest-grid">
+        <div class="dest-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Keraton_Ngayogyakarta.jpg" alt="Keraton Ngayogyakarta Hadiningrat" class="dest-img" />
+          <div class="dest-body">
+            <b>Keraton Ngayogyakarta Hadiningrat</b>
+            <p>Inti kawasan LEZ Ring 1 dengan prioritas pejalan kaki dan akses terdekat dari Halte Senopati.</p>
+            <div class="dest-actions">
+              <span class="badge-ring">LEZ Ring 1 • Inti</span>
+              <button class="link-btn" data-fly="[-7.8054,110.3642]">Lihat di Peta →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dest-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yogyakarta_Indonesia_Taman-Sari-01.jpg" alt="Kampung Wisata Taman Sari" class="dest-img" />
+          <div class="dest-body">
+            <b>Kampung Wisata Taman Sari</b>
+            <p>Kompleks situs bersejarah air di sisi barat daya Jeron Beteng yang terhubung lewat jaringan gang kampung.</p>
+            <div class="dest-actions">
+              <span class="badge-ring">LEZ Ring 2 • Penyangga</span>
+              <button class="link-btn" data-fly="[-7.8101,110.3593]">Lihat di Peta →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dest-card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Alun_Alun_Kidul_in_Yogyakarta.jpg" alt="Alun-Alun Kidul Yogyakarta" class="dest-img" />
+          <div class="dest-body">
+            <b>Alun-Alun Kidul Yogyakarta</b>
+            <p>Ruang publik favorit sore–malam hari di selatan Keraton dengan akses sepeda dan jalur pemandu.</p>
+            <div class="dest-actions">
+              <span class="badge-ring">LEZ Ring 3 • Akses Luar</span>
+              <button class="link-btn" data-fly="[-7.8119,110.3632]">Lihat di Peta →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-box">
+        <h2>Rekomendasi Rute Pejalan Kaki (Termasuk Akses Gang Tercepat)</h2>
+        <div style="overflow-x:auto">
+          <table class="route-table">
+            <thead>
+              <tr><th>Rute</th><th>Perkiraan</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="dashRouteTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Jadwal Bus Trans Jogja & Bus Listrik (Dashboard) -->
+      <section class="panel-box">
+        <h2>Jadwal Bus Trans Jogja &amp; Bus Listrik (Sekitar Jeron Beteng)</h2>
+        <p style="font-size:11px;color:#64748b;margin-bottom:10px;">
+          Tarif: <b>Rp2.700</b> (nontunai) • <b>Rp3.500</b> (tunai) • Integrasi transit 90 menit • Estimasi headway 10–15 mnt (jam sibuk) / 15–25 mnt (normal).
+        </p>
+        <div style="overflow-x:auto">
+          <table class="route-table">
+            <thead>
+              <tr>
+                <th>Koridor</th>
+                <th>Rute Utama</th>
+                <th>Jam Operasional</th>
+                <th>Armada &amp; Headway</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dashBusScheduleTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Tampilan Peta GIS -->
+  <section id="mapView" class="view-container">
+    <div id="map"></div>
+
+    <!-- Banner Turn-by-Turn ala Google Maps -->
+    <div id="gmapTopBanner" class="gmap-top-banner">
+      <div class="gmap-turn-icon"><i id="gmapTurnIcon" class="fa-solid fa-arrow-up"></i></div>
+      <div class="gmap-turn-text">
+        <b id="gmapTurnInstruction">Menghitung rute tercepat...</b>
+        <span id="gmapTurnSub">OpenStreetMap / OSRM</span>
+      </div>
+    </div>
+
+    <!-- Bar ETA Bawah ala Google Maps -->
+    <div id="gmapEtaBar" class="gmap-eta-bar">
+      <div class="eta-info">
+        <b id="gmapEtaTime">-- mnt</b>
+        <span id="gmapEtaSub">-- • Mengikuti jalan &amp; gang asli</span>
+      </div>
+      <div class="eta-actions">
+        <button id="btnSimToggle" class="btn-sim"><i class="fa-solid fa-play"></i> Simulasi</button>
+        <button id="btnExitNav" class="btn-exit-nav">Keluar</button>
+      </div>
+    </div>
+
+    <!-- Sidebar Panel -->
+    <aside id="mapSidebar" class="sidebar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="rute"><i class="fa-solid fa-route"></i> Rute</button>
+        <button class="tab-btn" data-tab="lingkungan"><i class="fa-solid fa-leaf"></i> Lingkungan</button>
+        <button class="tab-btn" data-tab="akses"><i class="fa-solid fa-bus"></i> Akses</button>
+      </div>
+
+      <div class="sidebar-body">
+        <div id="content-rute" class="tab-content active">
+          <div>
+            <div class="section-title">Moda Transportasi</div>
+            <div class="mode-grid">
+              <button class="mode-btn active-walking" data-mode="walking"><i class="fa-solid fa-person-walking"></i>Pejalan</button>
+              <button class="mode-btn" data-mode="driving"><i class="fa-solid fa-car"></i>Driving</button>
+              <button class="mode-btn" data-mode="transit"><i class="fa-solid fa-bus"></i>Transit</button>
+              <button class="mode-btn" data-mode="cycling"><i class="fa-solid fa-bicycle"></i>Sepeda</button>
+            </div>
+          </div>
+
+          <div id="footTipBox" class="tip-box">
+            <i class="fa-solid fa-person-walking-arrow-right"></i>
+            <span>Mode pejalan kaki otomatis mencari jalur tercepat termasuk <b>gang kampung &amp; jalan setapak</b>.</span>
+          </div>
+
+          <div>
+            <div class="section-title">
+              <span>Pilih Rute</span>
+              <span id="routeCountBadge" style="color:var(--gmap-blue)">10 jalur</span>
+            </div>
+            <div id="routeCardsContainer" class="stack-gap"></div>
+          </div>
+
+          <div style="border-top:1px solid #e2e8f0;padding-top:8px;">
+            <div class="section-title">Overlay Peta</div>
+            <label class="checkbox-row">
+              <div class="checkbox-left">
+                <input type="checkbox" checked data-overlay="trafficLayer" />
+                <div><b>Kepadatan Lalu Lintas</b><span>Merah: Padat • Kuning: Sedang</span></div>
+              </div>
+              <span class="swatch" style="height:6px;width:16px;background:linear-gradient(90deg,#e11d48 50%,#f59e0b 50%)"></span>
+            </label>
+          </div>
+        </div>
+
+        <div id="content-lingkungan" class="tab-content">
+          <div class="section-title">Zona Rendah Emisi (LEZ)</div>
+          <label class="checkbox-row">
+            <div class="checkbox-left"><input type="checkbox" checked data-zone="ring1" /><div><b>LEZ Ring 1 — Inti Keraton</b><span>Prioritas pejalan kaki</span></div></div>
+            <span class="swatch" style="border:2px solid #059669;background:rgba(16,185,129,0.2)"></span>
+          </label>
+          <label class="checkbox-row">
+            <div class="checkbox-left"><input type="checkbox" checked data-zone="ring2" /><div><b>LEZ Ring 2 — Penyangga</b><span>Pembatasan kendaraan</span></div></div>
+            <span class="swatch" style="border:2px solid #d97706;background:rgba(245,158,11,0.2)"></span>
+          </label>
+          <label class="checkbox-row">
+            <div class="checkbox-left"><input type="checkbox" checked data-zone="ring3" /><div><b>LEZ Ring 3 — Akses Luar</b><span>Simpul Bus &amp; Transit</span></div></div>
+            <span class="swatch" style="border:2px solid #9A5B32;background:rgba(154,91,50,0.2)"></span>
+          </label>
+          <div class="section-title" style="margin-top:6px;">Sensor Udara PM2.5 (Simulasi)</div>
+          <div id="sensorList" class="stack-gap-sm"></div>
+        </div>
+
+        <div id="content-akses" class="tab-content">
+          <div class="section-title">Bus Stop Resmi (Ring Luar)</div>
+          <div id="busStopList" class="stack-gap-sm"></div>
+          <div class="section-title" style="margin-top:6px;">Halte Heritage (QR Code)</div>
+          <div id="halteList" class="stack-gap-sm"></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Modal QR Code -->
+  <div id="qrModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button id="qrCloseBtn" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="qr-label">QR Code Halte Heritage</div>
+      <h3 id="qrTitle" class="qr-title">Halte</h3>
+      <div id="qrcodeContainer"></div>
+      <p id="qrUrlText" class="qr-url"></p>
+    </div>
+  </div>
+
+  <!-- Modal Info Halte (Otomatis muncul saat QR discan) -->
+  <div id="halteInfoModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:340px;text-align:left;">
+      <button id="halteInfoCloseBtn" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="qr-label"><i class="fa-solid fa-bus-simple"></i> Info Halte Heritage</div>
+      <h3 id="hiTitle" class="qr-title" style="margin-bottom:6px;">Nama Halte</h3>
+      <p id="hiFacilities" style="font-size:11.5px;color:#475569;margin-bottom:10px;"></p>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;font-size:11px;margin-bottom:12px;">
+        <b style="display:block;color:#059669;margin-bottom:4px;">Destinasi &amp; Rute Terdekat:</b>
+        <span id="hiNearby">-</span>
+      </div>
+      <button id="hiNavBtn" class="btn-start-nav" style="margin-top:0;">
+        <i class="fa-solid fa-location-arrow"></i> Lihat di Peta &amp; Navigasi
+      </button>
+    </div>
+  </div>
+
+  <!-- Library JS Eksternal -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- JS Lokal -->
+  <script src="script.js"></script>
+</body>
+</html>
