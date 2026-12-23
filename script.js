@@ -70,8 +70,8 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'w10', title: 'Taman Sari → Sumur Gumuling → Plengkung Wijilan', profile: 'foot', distance: '~1,6 km', duration: '~21 mnt', traffic: 'Jalur gang cagar budaya', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8101, 110.3593], [-7.8089, 110.3582], [-7.8074, 110.3663]] }
     ],
     driving: [
-      { id: 'd1', title: 'Keraton → Alun-Alun Kidul', profile: 'driving', distance: '~1,5 km', duration: '~6 mnt', traffic: 'Arus sedang', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8054, 110.3642], [-7.8119, 110.3632]] },
-      { id: 'd2', title: 'Halte Senopati → Keraton', profile: 'driving', distance: '~1,4 km', duration: '~5 mnt', traffic: 'Arus sedang', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8014, 110.3672], [-7.8054, 110.3642]] }
+      { id: 'd1', title: 'Keraton → Alun-Alun Kidul (Pembanding)', profile: 'driving', distance: '~1,5 km', duration: '~6 mnt', traffic: 'Akses terbatas / pembanding', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8054, 110.3642], [-7.8119, 110.3632]] },
+      { id: 'd2', title: 'Halte Senopati → Keraton (Pembanding)', profile: 'driving', distance: '~1,4 km', duration: '~5 mnt', traffic: 'Akses terbatas / pembanding', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8014, 110.3672], [-7.8054, 110.3642]] }
     ],
     transit: [
       {
@@ -85,10 +85,10 @@ document.addEventListener('DOMContentLoaded', function () {
         color: '#2c4c3e',
         outline: '#1b3026',
         waypoints: [
-          [-7.7466, 110.3620], // Terminal Jombor
-          [-7.7524, 110.3688], // RA Monjali
-          [-7.7556, 110.3910], // Area Parkir STIE
-          [-7.7894, 110.3662]  // Kantong Drop-off Abu Bakar Ali
+          [-7.7466, 110.3620],
+          [-7.7524, 110.3688],
+          [-7.7556, 110.3910],
+          [-7.7894, 110.3662]
         ]
       },
       {
@@ -102,8 +102,8 @@ document.addEventListener('DOMContentLoaded', function () {
         color: '#4c3f7a',
         outline: '#2f264f',
         waypoints: [
-          [-7.8017, 110.3204], // RA Ambarketawang
-          [-7.8027, 110.3563]  // Kantong Drop-off Ngabean
+          [-7.8017, 110.3204],
+          [-7.8027, 110.3563]
         ]
       },
       {
@@ -117,10 +117,10 @@ document.addEventListener('DOMContentLoaded', function () {
         color: '#8b4a2b',
         outline: '#582e1a',
         waypoints: [
-          [-7.7867, 110.4288], // Stasiun Maguwo
-          [-7.7984, 110.4027], // JEC
-          [-7.8062, 110.3967], // Gembira Loka
-          [-7.8124, 110.3698]  // Kantong Drop-off Purawisata
+          [-7.7867, 110.4288],
+          [-7.7984, 110.4027],
+          [-7.8062, 110.3967],
+          [-7.8124, 110.3698]
         ]
       },
       {
@@ -134,10 +134,10 @@ document.addEventListener('DOMContentLoaded', function () {
         color: '#a66a1d',
         outline: '#6e4510',
         waypoints: [
-          [-7.8342, 110.3926], // Terminal Giwangan
-          [-7.8124, 110.3698], // Kantong Drop-off Purawisata
-          [-7.8147, 110.3568], // Jokteng Kulon
-          [-7.8027, 110.3563]  // Kantong Drop-off Ngabean
+          [-7.8342, 110.3926],
+          [-7.8124, 110.3698],
+          [-7.8147, 110.3568],
+          [-7.8027, 110.3563]
         ]
       },
       {
@@ -151,9 +151,9 @@ document.addEventListener('DOMContentLoaded', function () {
         color: '#0f766e',
         outline: '#115e59',
         waypoints: [
-          [-7.7894, 110.3662], // Abu Bakar Ali
-          [-7.8027, 110.3563], // Ngabean
-          [-7.8124, 110.3698]  // Purawisata
+          [-7.7894, 110.3662],
+          [-7.8027, 110.3563],
+          [-7.8124, 110.3698]
         ]
       },
       {
@@ -167,11 +167,11 @@ document.addEventListener('DOMContentLoaded', function () {
         color: '#059669',
         outline: '#065f46',
         waypoints: [
-          [-7.7894, 110.3662], // Abu Bakar Ali
-          [-7.8035, 110.3643], // Alun-Alun Utara
-          [-7.8054, 110.3642], // Keraton
-          [-7.8119, 110.3632], // Alun-Alun Kidul
-          [-7.8124, 110.3698]  // Purawisata
+          [-7.7894, 110.3662],
+          [-7.8035, 110.3643],
+          [-7.8054, 110.3642],
+          [-7.8119, 110.3632],
+          [-7.8124, 110.3698]
         ]
       }
     ],
@@ -451,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sidebar.classList.remove('nav-hidden');
   });
 
-  // === 6. RENDER MODE & TABEL ===
+  // === 6. RENDER MODE, KALKULATOR CO2 & TABEL ===
   const footTipBox = document.getElementById('footTipBox');
 
   function renderMode(mode) {
@@ -459,141 +459,3 @@ document.addEventListener('DOMContentLoaded', function () {
     footTipBox.style.display = mode === 'walking' ? 'block' : 'none';
 
     const list = ROUTES[mode];
-    document.getElementById('routeCountBadge').textContent = list.length + ' jalur';
-    const c = document.getElementById('routeCardsContainer');
-    c.innerHTML = '';
-    list.forEach((r, idx) => {
-      const card = document.createElement('div');
-      card.className = 'card' + (idx === 0 ? ' selected' : '');
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
-          <b style="font-size:12px;font-weight:600">${r.title}</b>
-          <span style="font-size:11px;color:#5a625e;white-space:nowrap">${r.distance}</span>
-        </div>
-        <span class="pill ${r.isLow ? 'pill-low' : 'pill-high'}">${r.traffic}</span>
-        <button class="btn-start-nav">Buka Petunjuk Arah</button>
-      `;
-      card.querySelector('.btn-start-nav').addEventListener('click', e => { e.stopPropagation(); startGmapNavigation(r); });
-      card.addEventListener('click', async () => {
-        document.querySelectorAll('#routeCardsContainer .card').forEach(x => x.classList.remove('selected'));
-        card.classList.add('selected');
-        const osrm = await fetchOsrmRoute(r);
-        const p = drawRoadSnappedRoute(r, osrm);
-        map.fitBounds(p.getBounds(), { padding: [50, 50] });
-      });
-      c.appendChild(card);
-    });
-    if (list.length) fetchOsrmRoute(list[0]).then(osrm => drawRoadSnappedRoute(list[0], osrm));
-  }
-
-  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => renderMode(b.dataset.mode)));
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.tab-content').forEach(ct => ct.classList.toggle('active', ct.id === 'content-' + btn.dataset.tab));
-    });
-  });
-  document.querySelectorAll('[data-fly]').forEach(btn => {
-    btn.addEventListener('click', () => { openMapView(); setTimeout(() => map.flyTo(JSON.parse(btn.dataset.fly), 17), 180); });
-  });
-
-  const dashTable = document.getElementById('dashRouteTable');
-  ROUTES.walking.forEach(w => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td><b>${w.title}</b></td><td>${w.distance} • ${w.duration}</td><td><span class="pill ${w.isLow ? 'pill-low' : 'pill-high'}">${w.traffic}</span></td><td class="col-action"><button class="link-btn">Lihat →</button></td>`;
-    tr.querySelector('button').addEventListener('click', () => startGmapNavigation(w));
-    dashTable.appendChild(tr);
-  });
-
-  const BUS_SCHEDULES = [
-    {
-      koridor: 'Ring 3 — Utara',
-      routeId: 't_r3_utara',
-      rute: 'Terminal Jombor – RA Monjali – Area Parkir STIE – Abu Bakar Ali',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Penyangga Utara → Drop-off ABA'
-    },
-    {
-      koridor: 'Ring 3 — Barat',
-      routeId: 't_r3_barat',
-      rute: 'RA Ambarketawang – Kantong Drop-off Ngabean',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Penyangga Barat → Drop-off Ngabean'
-    },
-    {
-      koridor: 'Ring 3 — Timur',
-      routeId: 't_r3_timur',
-      rute: 'Stasiun Maguwo – JEC – Gembira Loka – Kantong Drop-off Purawisata',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Penyangga Timur → Drop-off Purawisata'
-    },
-    {
-      koridor: 'Ring 3 — Selatan',
-      routeId: 't_r3_selatan',
-      rute: 'Terminal Giwangan – Purawisata – Jokteng Kulon – Ngabean',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Penyangga Selatan → Drop-off'
-    },
-    {
-      koridor: 'Ring 2 — Feeder',
-      routeId: 't_r2_feeder',
-      rute: 'Abu Bakar Ali – Ngabean – Purawisata (Shuttle Penghubung)',
-      jam: '06.00 – 21.00 WIB',
-      info: 'Penghubung 3 Kantong Drop-off'
-    },
-    {
-      koridor: 'Ring 1 — EV',
-      routeId: 't_r1_ev',
-      rute: 'Abu Bakar Ali – Alun-Alun Utara – Keraton – Alkid – Purawisata',
-      jam: '08.00 – 17.00 WIB',
-      info: 'Bus Listrik • Inti Jeron Beteng'
-    }
-  ];
-
-  const dashBusTable = document.getElementById('dashBusScheduleTable');
-  if (dashBusTable) {
-    BUS_SCHEDULES.forEach(s => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `<td><b>${s.koridor}</b></td><td>${s.rute}</td><td style="white-space:nowrap">${s.jam}</td><td><span class="pill pill-low">${s.info}</span></td><td class="col-action"><button class="link-btn">Lihat →</button></td>`;
-      tr.querySelector('button').addEventListener('click', () => {
-        const target = ROUTES.transit.find(r => r.id === s.routeId);
-        if (target) startGmapNavigation(target);
-      });
-      dashBusTable.appendChild(tr);
-    });
-  }
-
-  renderMode('walking');
-
-  // === 7. INFO HALTE OTOMATIS SAAT QR CODE DIPINDAI ===
-  const HALTE_DETAILS = {
-    H1: { nearby: 'Keraton Ngayogyakarta (±200 m) • Pasar Ngasem (±450 m)', routeId: 'w2' },
-    H2: { nearby: 'Kampung Wisata Taman Sari (±100 m) • Sumur Gumuling (±250 m)', routeId: 'w10' },
-    H3: { nearby: 'Alun-Alun Kidul (±50 m) • Plengkung Nirbaya (±300 m)', routeId: 'w6' },
-    H4: { nearby: 'Plengkung Wijilan / Kampung Gudeg (±120 m) • Alun-Alun Kidul (±700 m)', routeId: 'w6' }
-  };
-
-  const halteInfoModal = document.getElementById('halteInfoModal');
-  document.getElementById('halteInfoCloseBtn').addEventListener('click', () => halteInfoModal.classList.remove('open'));
-
-  function showHalteInfoById(halteId) {
-    const halte = HALTES.find(h => h.id === halteId);
-    if (!halte) return;
-    const detail = HALTE_DETAILS[halte.id] || { nearby: 'Kawasan Jeron Beteng', routeId: 'w1' };
-    document.getElementById('hiTitle').textContent = halte.name;
-    document.getElementById('hiFacilities').innerHTML = `<b>Fasilitas:</b> ${halte.facilities}`;
-    document.getElementById('hiNearby').textContent = detail.nearby;
-    openMapView();
-    setTimeout(() => map.flyTo(halte.coords, 18), 200);
-    halteInfoModal.classList.add('open');
-    document.getElementById('hiNavBtn').onclick = () => {
-      halteInfoModal.classList.remove('open');
-      const targetRoute = ROUTES.walking.find(r => r.id === detail.routeId);
-      if (targetRoute) startGmapNavigation(targetRoute);
-    };
-  }
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const scannedHalteId = urlParams.get('halte');
-  if (scannedHalteId) showHalteInfoById(scannedHalteId.toUpperCase());
-});
