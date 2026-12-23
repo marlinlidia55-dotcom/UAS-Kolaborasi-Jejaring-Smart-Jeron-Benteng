@@ -71,118 +71,12 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'd2', title: 'Halte Senopati → Keraton (Pembanding)', profile: 'driving', distance: '~1,4 km', duration: '~5 mnt', traffic: 'Akses terbatas', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8014, 110.3672], [-7.8054, 110.3642]] }
     ],
     transit: [
-      {
-        id: 't_r3_utara',
-        title: 'Ring 3 Utara: Terminal Jombor → RA Monjali → Area Parkir STIE → Abu Bakar Ali',
-        profile: 'driving',
-        distance: '~8,5 km',
-        duration: '~25 mnt',
-        durationMin: 25,
-        traffic: 'Penyangga Utara → ABA',
-        isLow: true,
-        color: '#2c4c3e',
-        outline: '#1b3026',
-        stops: ['Terminal Jombor', 'RA Monjali', 'Area Parkir STIE', 'Abu Bakar Ali (Drop-off)'],
-        waypoints: [
-          [-7.7466, 110.3620],
-          [-7.7524, 110.3688],
-          [-7.7556, 110.3910],
-          [-7.7894, 110.3662]
-        ]
-      },
-      {
-        id: 't_r3_barat',
-        title: 'Ring 3 Barat: RA Ambarketawang → Ngabean',
-        profile: 'driving',
-        distance: '~5,8 km',
-        duration: '~18 mnt',
-        durationMin: 18,
-        traffic: 'Penyangga Barat → Ngabean',
-        isLow: true,
-        color: '#4c3f7a',
-        outline: '#2f264f',
-        stops: ['RA Ambarketawang', 'Terminal Ngabean (Drop-off)'],
-        waypoints: [
-          [-7.8017, 110.3204],
-          [-7.8027, 110.3563]
-        ]
-      },
-      {
-        id: 't_r3_timur',
-        title: 'Ring 3 Timur: Stasiun Maguwo → JEC → Gembira Loka → Purawisata',
-        profile: 'driving',
-        distance: '~9,2 km',
-        duration: '~28 mnt',
-        durationMin: 28,
-        traffic: 'Penyangga Timur → Purawisata',
-        isLow: true,
-        color: '#8b4a2b',
-        outline: '#582e1a',
-        stops: ['Stasiun Maguwo', 'JEC (Jogja Expo Center)', 'Gembira Loka', 'TPB Purawisata (Drop-off)'],
-        waypoints: [
-          [-7.7867, 110.4288],
-          [-7.7984, 110.4027],
-          [-7.8062, 110.3967],
-          [-7.8124, 110.3698]
-        ]
-      },
-      {
-        id: 't_r3_selatan',
-        title: 'Ring 3 Selatan: Terminal Giwangan → Purawisata → Ngabean',
-        profile: 'driving',
-        distance: '~6,4 km',
-        duration: '~20 mnt',
-        durationMin: 20,
-        traffic: 'Penyangga Selatan → Ngabean',
-        isLow: true,
-        color: '#a66a1d',
-        outline: '#6e4510',
-        stops: ['Terminal Giwangan', 'TPB Purawisata (Drop-off)', 'Jokteng Kulon', 'Terminal Ngabean (Drop-off)'],
-        waypoints: [
-          [-7.8342, 110.3926],
-          [-7.8124, 110.3698],
-          [-7.8147, 110.3568],
-          [-7.8027, 110.3563]
-        ]
-      },
-      {
-        id: 't_r2_feeder',
-        title: 'Ring 2 Feeder: Abu Bakar Ali → Ngabean → Purawisata',
-        profile: 'driving',
-        distance: '~4,8 km',
-        duration: '~15 mnt',
-        durationMin: 15,
-        traffic: 'Penghubung 3 Drop-off',
-        isLow: true,
-        color: '#0f766e',
-        outline: '#115e59',
-        stops: ['Abu Bakar Ali (Drop-off)', 'Terminal Ngabean (Drop-off)', 'TPB Purawisata (Drop-off)'],
-        waypoints: [
-          [-7.7894, 110.3662],
-          [-7.8027, 110.3563],
-          [-7.8124, 110.3698]
-        ]
-      },
-      {
-        id: 't_r1_ev',
-        title: 'Ring 1 EV: Abu Bakar Ali → Keraton → Alkid → Purawisata',
-        profile: 'driving',
-        distance: '~4,6 km',
-        duration: '~18 mnt',
-        durationMin: 18,
-        traffic: '08.00–17.00 • Bus Listrik',
-        isLow: true,
-        color: '#059669',
-        outline: '#065f46',
-        stops: ['Abu Bakar Ali', 'Alun-Alun Utara', 'Keraton', 'Alun-Alun Kidul', 'TPB Purawisata'],
-        waypoints: [
-          [-7.7894, 110.3662],
-          [-7.8035, 110.3643],
-          [-7.8054, 110.3642],
-          [-7.8119, 110.3632],
-          [-7.8124, 110.3698]
-        ]
-      }
+      { id: 't_r3_utara', title: 'Ring 3 Utara: Jombor → Monjali → STIE → Abu Bakar Ali', profile: 'driving', distance: '~8,5 km', duration: '~25 mnt', durationMin: 25, traffic: 'Penyangga Utara → ABA', isLow: true, color: '#2c4c3e', outline: '#1b3026', stops: ['Terminal Jombor', 'RA Monjali', 'Area Parkir STIE', 'Abu Bakar Ali (Drop-off)'], waypoints: [[-7.7466, 110.3620], [-7.7524, 110.3688], [-7.7556, 110.3910], [-7.7894, 110.3662]] },
+      { id: 't_r3_barat', title: 'Ring 3 Barat: RA Ambarketawang → Ngabean', profile: 'driving', distance: '~5,8 km', duration: '~18 mnt', durationMin: 18, traffic: 'Penyangga Barat → Ngabean', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['RA Ambarketawang', 'Terminal Ngabean (Drop-off)'], waypoints: [[-7.8017, 110.3204], [-7.8027, 110.3563]] },
+      { id: 't_r3_timur', title: 'Ring 3 Timur: Maguwo → JEC → Gembira Loka → Purawisata', profile: 'driving', distance: '~9,2 km', duration: '~28 mnt', durationMin: 28, traffic: 'Penyangga Timur → Purawisata', isLow: true, color: '#8b4a2b', outline: '#582e1a', stops: ['Stasiun Maguwo', 'JEC (Jogja Expo Center)', 'Gembira Loka', 'TPB Purawisata (Drop-off)'], waypoints: [[-7.7867, 110.4288], [-7.7984, 110.4027], [-7.8062, 110.3967], [-7.8124, 110.3698]] },
+      { id: 't_r3_selatan', title: 'Ring 3 Selatan: Giwangan → Purawisata → Ngabean', profile: 'driving', distance: '~6,4 km', duration: '~20 mnt', durationMin: 20, traffic: 'Penyangga Selatan → Ngabean', isLow: true, color: '#a66a1d', outline: '#6e4510', stops: ['Terminal Giwangan', 'TPB Purawisata (Drop-off)', 'Jokteng Kulon', 'Terminal Ngabean (Drop-off)'], waypoints: [[-7.8342, 110.3926], [-7.8124, 110.3698], [-7.8147, 110.3568], [-7.8027, 110.3563]] },
+      { id: 't_r2_feeder', title: 'Ring 2 Feeder: Abu Bakar Ali → Ngabean → Purawisata', profile: 'driving', distance: '~4,8 km', duration: '~15 mnt', durationMin: 15, traffic: 'Penghubung 3 Drop-off', isLow: true, color: '#0f766e', outline: '#115e59', stops: ['Abu Bakar Ali (Drop-off)', 'Terminal Ngabean (Drop-off)', 'TPB Purawisata (Drop-off)'], waypoints: [[-7.7894, 110.3662], [-7.8027, 110.3563], [-7.8124, 110.3698]] },
+      { id: 't_r1_ev', title: 'Ring 1 EV: Abu Bakar Ali → Keraton → Alkid → Purawisata', profile: 'driving', distance: '~4,6 km', duration: '~18 mnt', durationMin: 18, traffic: '08.00–17.00 • Bus Listrik', isLow: true, color: '#059669', outline: '#065f46', stops: ['Abu Bakar Ali', 'Alun-Alun Utara', 'Keraton', 'Alun-Alun Kidul', 'TPB Purawisata'], waypoints: [[-7.7894, 110.3662], [-7.8035, 110.3643], [-7.8054, 110.3642], [-7.8119, 110.3632], [-7.8124, 110.3698]] }
     ],
     cycling: [
       { id: 'c1', title: 'Jalur Sepeda Kawasan', profile: 'bike', distance: '~2,1 km', duration: '~11 mnt', traffic: 'Lancar • bebas asap', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8054, 110.3642], [-7.8101, 110.3593], [-7.8119, 110.3632]] }
@@ -194,10 +88,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function parseOsrmSteps(routeObj) {
     const steps = [];
+    if (!routeObj || !routeObj.legs) return steps;
     routeObj.legs.forEach(leg => {
+      if (!leg.steps) return;
       leg.steps.forEach(st => {
         const name = st.name && st.name.trim() ? st.name : 'gang/jalan kecil';
-        const dist = Math.round(st.distance);
+        const dist = Math.round(st.distance || 0);
         let icon = 'fa-arrow-up';
         const mod = (st.maneuver && st.maneuver.modifier) || '';
         if (mod.includes('left')) icon = 'fa-arrow-turn-left';
@@ -205,8 +101,8 @@ document.addEventListener('DOMContentLoaded', function () {
         else if (st.maneuver && st.maneuver.type === 'arrive') icon = 'fa-flag-checkered';
         steps.push({
           icon,
-          text: st.maneuver.type === 'arrive' ? 'Sampai di tujuan' : `${dist} m • ${name}`,
-          loc: [st.maneuver.location[1], st.maneuver.location[0]]
+          text: st.maneuver && st.maneuver.type === 'arrive' ? 'Sampai di tujuan' : `${dist} m • ${name}`,
+          loc: st.maneuver && st.maneuver.location ? [st.maneuver.location[1], st.maneuver.location[0]] : null
         });
       });
     });
@@ -251,19 +147,24 @@ document.addEventListener('DOMContentLoaded', function () {
   const mapView = document.getElementById('mapView');
   const btnDash = document.getElementById('btnViewDash');
   const btnMap = document.getElementById('btnViewMap');
+  const btnHeroOpenMap = document.getElementById('btnHeroOpenMap');
 
   function openMapView() {
-    dashView.classList.remove('active'); mapView.classList.add('active');
-    btnDash.classList.remove('active'); btnMap.classList.add('active');
+    if (dashView) dashView.classList.remove('active');
+    if (mapView) mapView.classList.add('active');
+    if (btnDash) btnDash.classList.remove('active');
+    if (btnMap) btnMap.classList.add('active');
     setTimeout(() => map.invalidateSize(), 120);
   }
   function openDashView() {
-    mapView.classList.remove('active'); dashView.classList.add('active');
-    btnMap.classList.remove('active'); btnDash.classList.add('active');
+    if (mapView) mapView.classList.remove('active');
+    if (dashView) dashView.classList.add('active');
+    if (btnMap) btnMap.classList.remove('active');
+    if (btnDash) btnDash.classList.add('active');
   }
-  btnDash.addEventListener('click', openDashView);
-  btnMap.addEventListener('click', openMapView);
-  document.getElementById('btnHeroOpenMap').addEventListener('click', openMapView);
+  if (btnDash) btnDash.addEventListener('click', openDashView);
+  if (btnMap) btnMap.addEventListener('click', openMapView);
+  if (btnHeroOpenMap) btnHeroOpenMap.addEventListener('click', openMapView);
 
   // === 4. PETA LEAFLET ===
   const map = L.map('map', { zoomControl: false }).setView([-7.8082, 110.3622], 14);
@@ -278,13 +179,21 @@ document.addEventListener('DOMContentLoaded', function () {
     lezLayers[k] = L.polygon(LEZ_ZONES[k].coords, LEZ_ZONES[k].style).bindTooltip(LEZ_ZONES[k].tooltip).addTo(map);
   });
   document.querySelectorAll('input[data-zone]').forEach(cb => {
-    cb.addEventListener('change', e => e.target.checked ? map.addLayer(lezLayers[e.target.dataset.zone]) : map.removeLayer(lezLayers[e.target.dataset.zone]));
+    cb.addEventListener('change', e => {
+      const layer = lezLayers[e.target.dataset.zone];
+      if (!layer) return;
+      if (e.target.checked) map.addLayer(layer);
+      else map.removeLayer(layer);
+    });
   });
 
   const trafficLayer = L.layerGroup().addTo(map);
   L.polyline([[-7.8027, 110.3563], [-7.8068, 110.3578]], { color: '#9e2a2b', weight: 6, opacity: 0.45 }).bindTooltip('Ruas padat (simulasi)').addTo(trafficLayer);
   document.querySelectorAll('input[data-overlay="trafficLayer"]').forEach(cb => {
-    cb.addEventListener('change', e => e.target.checked ? map.addLayer(trafficLayer) : map.removeLayer(trafficLayer));
+    cb.addEventListener('change', e => {
+      if (e.target.checked) map.addLayer(trafficLayer);
+      else map.removeLayer(trafficLayer);
+    });
   });
 
   const sensorList = document.getElementById('sensorList');
@@ -296,12 +205,14 @@ document.addEventListener('DOMContentLoaded', function () {
         iconSize: [52, 20], iconAnchor: [26, 10]
       })
     }).addTo(map);
-    const row = document.createElement('div');
-    row.className = 'card';
-    row.style.cssText = 'display:flex;justify-content:space-between;padding:8px 10px;';
-    row.innerHTML = `<span style="font-size:11.5px;font-weight:500">${s.name}</span><b style="font-size:11.5px;color:${s.color}">${s.pm25} µg</b>`;
-    row.addEventListener('click', () => map.flyTo(s.coords, 17));
-    sensorList.appendChild(row);
+    if (sensorList) {
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.style.cssText = 'display:flex;justify-content:space-between;padding:8px 10px;';
+      row.innerHTML = `<span style="font-size:11.5px;font-weight:500">${s.name}</span><b style="font-size:11.5px;color:${s.color}">${s.pm25} µg</b>`;
+      row.addEventListener('click', () => map.flyTo(s.coords, 17));
+      sensorList.appendChild(row);
+    }
   });
 
   const busStopList = document.getElementById('busStopList');
@@ -314,27 +225,34 @@ document.addEventListener('DOMContentLoaded', function () {
       })
     }).bindTooltip(`<b>${b.name}</b><br>${b.note}<br>Bus berikutnya: <b>${b.nextArrival}</b>`).addTo(map);
 
-    const row = document.createElement('div');
-    row.className = 'card';
-    row.innerHTML = `
-      <b style="font-size:11.5px;color:#4c3f7a">${b.name}</b>
-      <div style="font-size:10px;color:#5a625e">${b.note}</div>
-      <div style="font-size:10px;color:#2c4c3e;margin-top:3px;"><b>Bus berikutnya:</b> ${b.nextArrival} • ${b.schedule}</div>
-    `;
-    row.addEventListener('click', () => map.flyTo(b.coords, 16));
-    busStopList.appendChild(row);
+    if (busStopList) {
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.innerHTML = `
+        <b style="font-size:11.5px;color:#4c3f7a">${b.name}</b>
+        <div style="font-size:10px;color:#5a625e">${b.note}</div>
+        <div style="font-size:10px;color:#2c4c3e;margin-top:3px;"><b>Bus berikutnya:</b> ${b.nextArrival} • ${b.schedule}</div>
+      `;
+      row.addEventListener('click', () => map.flyTo(b.coords, 16));
+      busStopList.appendChild(row);
+    }
   });
 
   const qrModal = document.getElementById('qrModal');
-  document.getElementById('qrCloseBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+  const qrCloseBtn = document.getElementById('qrCloseBtn');
+  if (qrCloseBtn && qrModal) qrCloseBtn.addEventListener('click', () => qrModal.classList.remove('open'));
   function openQr(id, name) {
     const url = window.location.href.split('?')[0] + '?halte=' + id;
-    document.getElementById('qrTitle').textContent = name;
-    document.getElementById('qrUrlText').textContent = url;
+    const qrTitle = document.getElementById('qrTitle');
+    const qrUrlText = document.getElementById('qrUrlText');
     const c = document.getElementById('qrcodeContainer');
-    c.innerHTML = '';
-    if (typeof QRCode !== 'undefined') new QRCode(c, { text: url, width: 140, height: 140 });
-    qrModal.classList.add('open');
+    if (qrTitle) qrTitle.textContent = name;
+    if (qrUrlText) qrUrlText.textContent = url;
+    if (c) {
+      c.innerHTML = '';
+      if (typeof QRCode !== 'undefined') new QRCode(c, { text: url, width: 140, height: 140 });
+    }
+    if (qrModal) qrModal.classList.add('open');
   }
 
   const halteList = document.getElementById('halteList');
@@ -346,12 +264,14 @@ document.addEventListener('DOMContentLoaded', function () {
         iconSize: [24, 24], iconAnchor: [12, 12]
       })
     }).bindTooltip(h.name).addTo(map);
-    const row = document.createElement('div');
-    row.className = 'card';
-    row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;';
-    row.innerHTML = `<div><b style="font-size:11.5px">${h.name}</b><div style="font-size:10px;color:#5a625e">${h.facilities}</div></div><i class="fa-solid fa-qrcode" style="color:#8b4a2b"></i>`;
-    row.addEventListener('click', () => openQr(h.id, h.name));
-    halteList.appendChild(row);
+    if (halteList) {
+      const row = document.createElement('div');
+      row.className = 'card';
+      row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;';
+      row.innerHTML = `<div><b style="font-size:11.5px">${h.name}</b><div style="font-size:10px;color:#5a625e">${h.facilities}</div></div><i class="fa-solid fa-qrcode" style="color:#8b4a2b"></i>`;
+      row.addEventListener('click', () => openQr(h.id, h.name));
+      halteList.appendChild(row);
+    }
   });
 
   // === 5. NAVIGASI & SIMULASI ===
@@ -370,7 +290,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function stopSimulation() {
     if (simTimer) { clearInterval(simTimer); simTimer = null; }
-    btnSim.innerHTML = '<i class="fa-solid fa-play"></i> Simulasi';
+    if (btnSim) btnSim.innerHTML = '<i class="fa-solid fa-play"></i> Simulasi';
   }
 
   function drawRoadSnappedRoute(route, osrm) {
@@ -417,11 +337,14 @@ document.addEventListener('DOMContentLoaded', function () {
     stopSimulation();
     currentRouteObj = route;
     openMapView();
-    sidebar.classList.add('nav-hidden');
-    gmapTop.classList.add('show');
-    gmapEta.classList.add('show');
-    document.getElementById('gmapTurnInstruction').textContent = 'Menyiapkan rute...';
-    document.getElementById('gmapTurnSub').textContent = route.title;
+    if (sidebar) sidebar.classList.add('nav-hidden');
+    if (gmapTop) gmapTop.classList.add('show');
+    if (gmapEta) gmapEta.classList.add('show');
+
+    const turnText = document.getElementById('gmapTurnInstruction');
+    const turnSub = document.getElementById('gmapTurnSub');
+    if (turnText) turnText.textContent = 'Menyiapkan rute...';
+    if (turnSub) turnSub.textContent = route.title;
 
     const osrm = await fetchOsrmRoute(route);
     currentOsrmData = osrm;
@@ -430,86 +353,109 @@ document.addEventListener('DOMContentLoaded', function () {
     placeUserDot(osrm.coords[0]);
 
     const st0 = osrm.steps[0] || { icon: 'fa-arrow-up', text: 'Ikuti jalur menuju tujuan' };
-    document.getElementById('gmapTurnIcon').className = 'fa-solid ' + (route.stops ? 'fa-bus' : st0.icon);
-    document.getElementById('gmapTurnInstruction').textContent = route.stops ? `Naik di ${route.stops[0]}` : st0.text;
-    document.getElementById('gmapEtaTime').textContent = osrm.durationText;
-    document.getElementById('gmapEtaSub').textContent = `${osrm.distanceText} • ${route.traffic}`;
+    const turnIcon = document.getElementById('gmapTurnIcon');
+    const etaTime = document.getElementById('gmapEtaTime');
+    const etaSub = document.getElementById('gmapEtaSub');
+
+    if (turnIcon) turnIcon.className = 'fa-solid ' + (route.stops ? 'fa-bus' : st0.icon);
+    if (turnText) turnText.textContent = route.stops ? `Naik di ${route.stops[0]}` : st0.text;
+    if (etaTime) etaTime.textContent = osrm.durationText;
+    if (etaSub) etaSub.textContent = `${osrm.distanceText} • ${route.traffic}`;
   }
 
-  btnSim.addEventListener('click', () => {
-    if (!currentOsrmData || currentOsrmData.coords.length < 2) return;
-    if (simTimer) { stopSimulation(); return; }
-    btnSim.innerHTML = '<i class="fa-solid fa-pause"></i> Jeda';
+  if (btnSim) {
+    btnSim.addEventListener('click', () => {
+      if (!currentOsrmData || currentOsrmData.coords.length < 2) return;
+      if (simTimer) { stopSimulation(); return; }
+      btnSim.innerHTML = '<i class="fa-solid fa-pause"></i> Jeda';
 
-    const coords = currentOsrmData.coords;
-    const totalMinutes = currentRouteObj && currentRouteObj.durationMin
-      ? currentRouteObj.durationMin
-      : Math.max(1, Math.round((currentOsrmData.durationSec || 600) / 60));
-    const isBusRoute = currentRouteObj && Array.isArray(currentRouteObj.stops) && currentRouteObj.stops.length > 1;
-    let idx = 0;
+      const coords = currentOsrmData.coords;
+      const totalMinutes = currentRouteObj && currentRouteObj.durationMin
+        ? currentRouteObj.durationMin
+        : Math.max(1, Math.round((currentOsrmData.durationSec || 600) / 60));
+      const isBusRoute = currentRouteObj && Array.isArray(currentRouteObj.stops) && currentRouteObj.stops.length > 1;
+      let idx = 0;
 
-    simTimer = setInterval(() => {
-      if (idx >= coords.length - 1) {
-        stopSimulation();
-        document.getElementById('gmapTurnIcon').className = 'fa-solid fa-flag-checkered';
-        document.getElementById('gmapTurnInstruction').textContent = isBusRoute
-          ? `Sampai di ${currentRouteObj.stops[currentRouteObj.stops.length - 1]}`
-          : 'Sampai di tujuan';
-        document.getElementById('gmapEtaTime').textContent = '0 mnt';
-        document.getElementById('gmapEtaSub').textContent = 'Perjalanan selesai';
-        return;
-      }
+      simTimer = setInterval(() => {
+        const turnIcon = document.getElementById('gmapTurnIcon');
+        const turnText = document.getElementById('gmapTurnInstruction');
+        const etaTime = document.getElementById('gmapEtaTime');
+        const etaSub = document.getElementById('gmapEtaSub');
 
-      placeUserDot(coords[idx]);
-      map.panTo(coords[idx], { animate: true, duration: 0.25 });
-
-      const progress = idx / (coords.length - 1);
-      const remainingMin = Math.max(1, Math.ceil(totalMinutes * (1 - progress)));
-      document.getElementById('gmapEtaTime').textContent = `Sisa ${remainingMin} mnt`;
-
-      if (isBusRoute) {
-        const stops = currentRouteObj.stops;
-        const nextStopIdx = Math.min(stops.length - 1, Math.floor(progress * (stops.length - 1)) + 1);
-        const stopProgressStart = (nextStopIdx - 1) / (stops.length - 1);
-        const stopProgressEnd = nextStopIdx / (stops.length - 1);
-        const ratioToNextStop = Math.max(0, (stopProgressEnd - progress) / (stopProgressEnd - stopProgressStart));
-        const minToNextStop = Math.max(1, Math.ceil((totalMinutes / (stops.length - 1)) * ratioToNextStop));
-
-        document.getElementById('gmapTurnIcon').className = 'fa-solid fa-bus';
-        document.getElementById('gmapTurnInstruction').textContent = `Berikutnya: ${stops[nextStopIdx]} (±${minToNextStop} mnt)`;
-        document.getElementById('gmapEtaSub').textContent = `Di dalam bus • ${Math.round(progress * 100)}%`;
-      } else {
-        const stepIdx = Math.min(currentOsrmData.steps.length - 1, Math.floor(progress * currentOsrmData.steps.length));
-        const st = currentOsrmData.steps[stepIdx];
-        if (st) {
-          document.getElementById('gmapTurnIcon').className = 'fa-solid ' + st.icon;
-          document.getElementById('gmapTurnInstruction').textContent = st.text;
+        if (idx >= coords.length - 1) {
+          stopSimulation();
+          if (turnIcon) turnIcon.className = 'fa-solid fa-flag-checkered';
+          if (turnText) turnText.textContent = isBusRoute
+            ? `Sampai di ${currentRouteObj.stops[currentRouteObj.stops.length - 1]}`
+            : 'Sampai di tujuan';
+          if (etaTime) etaTime.textContent = '0 mnt';
+          if (etaSub) etaSub.textContent = 'Perjalanan selesai';
+          return;
         }
-        document.getElementById('gmapEtaSub').textContent = `${currentOsrmData.distanceText} • ${Math.round(progress * 100)}%`;
-      }
 
-      idx++;
-    }, 220);
-  });
+        placeUserDot(coords[idx]);
+        map.panTo(coords[idx], { animate: true, duration: 0.25 });
 
-  document.getElementById('btnExitNav').addEventListener('click', () => {
-    stopSimulation();
-    gmapTop.classList.remove('show');
-    gmapEta.classList.remove('show');
-    sidebar.classList.remove('nav-hidden');
-  });
+        const progress = idx / (coords.length - 1);
+        const remainingMin = Math.max(1, Math.ceil(totalMinutes * (1 - progress)));
+        if (etaTime) etaTime.textContent = `Sisa ${remainingMin} mnt`;
+
+        if (isBusRoute) {
+          const stops = currentRouteObj.stops;
+          const nextStopIdx = Math.min(stops.length - 1, Math.floor(progress * (stops.length - 1)) + 1);
+          const stopProgressStart = (nextStopIdx - 1) / (stops.length - 1);
+          const stopProgressEnd = nextStopIdx / (stops.length - 1);
+          const ratioToNextStop = Math.max(0, (stopProgressEnd - progress) / (stopProgressEnd - stopProgressStart));
+          const minToNextStop = Math.max(1, Math.ceil((totalMinutes / (stops.length - 1)) * ratioToNextStop));
+
+          if (turnIcon) turnIcon.className = 'fa-solid fa-bus';
+          if (turnText) turnText.textContent = `Berikutnya: ${stops[nextStopIdx]} (±${minToNextStop} mnt)`;
+          if (etaSub) etaSub.textContent = `Di dalam bus • ${Math.round(progress * 100)}%`;
+        } else {
+          const stepIdx = Math.min(currentOsrmData.steps.length - 1, Math.floor(progress * currentOsrmData.steps.length));
+          const st = currentOsrmData.steps[stepIdx];
+          if (st) {
+            if (turnIcon) turnIcon.className = 'fa-solid ' + st.icon;
+            if (turnText) turnText.textContent = st.text;
+          }
+          if (etaSub) etaSub.textContent = `${currentOsrmData.distanceText} • ${Math.round(progress * 100)}%`;
+        }
+
+        idx++;
+      }, 220);
+    });
+  }
+
+  const btnExitNav = document.getElementById('btnExitNav');
+  if (btnExitNav) {
+    btnExitNav.addEventListener('click', () => {
+      stopSimulation();
+      if (gmapTop) gmapTop.classList.remove('show');
+      if (gmapEta) gmapEta.classList.remove('show');
+      if (sidebar) sidebar.classList.remove('nav-hidden');
+    });
+  }
 
   // === 6. RENDER MODE, HITUNGAN CO2 & TABEL ===
   const footTipBox = document.getElementById('footTipBox');
 
   function renderMode(mode) {
-    document.querySelectorAll('.mode-btn').forEach(b => b.className = 'mode-btn' + (b.dataset.mode === mode ? ' active-' + mode : ''));
-    footTipBox.style.display = mode === 'walking' ? 'block' : 'none';
+    const safeMode = ROUTES[mode] ? mode : 'walking';
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.className = 'mode-btn' + (b.dataset.mode === safeMode ? ' active-' + safeMode : '');
+    });
+    if (footTipBox) {
+      footTipBox.style.display = safeMode === 'walking' ? 'block' : 'none';
+    }
 
-    const list = ROUTES[mode];
-    document.getElementById('routeCountBadge').textContent = list.length + ' jalur';
+    const list = ROUTES[safeMode];
+    const badge = document.getElementById('routeCountBadge');
+    if (badge) badge.textContent = list.length + ' jalur';
+
     const c = document.getElementById('routeCardsContainer');
+    if (!c) return;
     c.innerHTML = '';
+
     list.forEach((r, idx) => {
       const card = document.createElement('div');
       card.className = 'card' + (idx === 0 ? ' selected' : '');
@@ -520,9 +466,9 @@ document.addEventListener('DOMContentLoaded', function () {
         distKm = distKm / 1000;
       }
       const savedCo2 = Math.round(distKm * 170);
-      const co2Badge = (mode === 'walking' || mode === 'cycling')
+      const co2Badge = (safeMode === 'walking' || safeMode === 'cycling')
         ? `<div style="font-size:10.5px;color:#2c4c3e;margin-top:5px;">Hemat sekitar <b>${savedCo2} g CO₂</b> dibanding naik mobil</div>`
-        : (mode === 'transit'
+        : (safeMode === 'transit'
           ? `<div style="font-size:10.5px;color:#4c3f7a;margin-top:5px;">Klik <b>Simulasi</b> untuk lihat hitung mundur halte</div>`
           : `<div style="font-size:10.5px;color:#8b4a2b;margin-top:5px;">Perkiraan emisi mobil: <b>±${savedCo2} g CO₂</b> (170 g/km)</div>`);
 
@@ -533,9 +479,15 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <span class="pill ${r.isLow ? 'pill-low' : 'pill-high'}">${r.traffic}</span>
         ${co2Badge}
-        <button class="btn-start-nav">${mode === 'transit' ? 'Simulasi Perjalanan Bus' : 'Lihat Arah'}</button>
+        <button class="btn-start-nav">${safeMode === 'transit' ? 'Simulasi Perjalanan Bus' : 'Lihat Arah'}</button>
       `;
-      card.querySelector('.btn-start-nav').addEventListener('click', e => { e.stopPropagation(); startGmapNavigation(r); });
+      const navBtn = card.querySelector('.btn-start-nav');
+      if (navBtn) {
+        navBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          startGmapNavigation(r);
+        });
+      }
       card.addEventListener('click', async () => {
         document.querySelectorAll('#routeCardsContainer .card').forEach(x => x.classList.remove('selected'));
         card.classList.add('selected');
@@ -545,10 +497,15 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       c.appendChild(card);
     });
-    if (list.length) fetchOsrmRoute(list[0]).then(osrm => drawRoadSnappedRoute(list[0], osrm));
+
+    if (list.length) {
+      fetchOsrmRoute(list[0]).then(osrm => drawRoadSnappedRoute(list[0], osrm));
+    }
   }
 
-  document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => renderMode(b.dataset.mode)));
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.addEventListener('click', () => renderMode(b.dataset.mode));
+  });
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
@@ -556,60 +513,29 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
   document.querySelectorAll('[data-fly]').forEach(btn => {
-    btn.addEventListener('click', () => { openMapView(); setTimeout(() => map.flyTo(JSON.parse(btn.dataset.fly), 17), 180); });
+    btn.addEventListener('click', () => {
+      openMapView();
+      setTimeout(() => map.flyTo(JSON.parse(btn.dataset.fly), 17), 180);
+    });
   });
 
   const dashTable = document.getElementById('dashRouteTable');
-  ROUTES.walking.forEach(w => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td><b>${w.title}</b></td><td>${w.distance} • ${w.duration}</td><td><span class="pill ${w.isLow ? 'pill-low' : 'pill-high'}">${w.traffic}</span></td><td class="col-action"><button class="link-btn">Lihat →</button></td>`;
-    tr.querySelector('button').addEventListener('click', () => startGmapNavigation(w));
-    dashTable.appendChild(tr);
-  });
+  if (dashTable) {
+    ROUTES.walking.forEach(w => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><b>${w.title}</b></td><td>${w.distance} • ${w.duration}</td><td><span class="pill ${w.isLow ? 'pill-low' : 'pill-high'}">${w.traffic}</span></td><td class="col-action"><button class="link-btn">Lihat →</button></td>`;
+      tr.querySelector('button').addEventListener('click', () => startGmapNavigation(w));
+      dashTable.appendChild(tr);
+    });
+  }
 
   const BUS_SCHEDULES = [
-    {
-      koridor: 'Ring 3 — Utara',
-      routeId: 't_r3_utara',
-      rute: 'Terminal Jombor – RA Monjali – Area Parkir STIE – Abu Bakar Ali',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Tiap 12–15 mnt • ±25 mnt'
-    },
-    {
-      koridor: 'Ring 3 — Barat',
-      routeId: 't_r3_barat',
-      rute: 'RA Ambarketawang – Drop-off Ngabean',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Tiap 15 mnt • ±18 mnt'
-    },
-    {
-      koridor: 'Ring 3 — Timur',
-      routeId: 't_r3_timur',
-      rute: 'Stasiun Maguwo – JEC – Gembira Loka – Drop-off Purawisata',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Tiap 12–15 mnt • ±28 mnt'
-    },
-    {
-      koridor: 'Ring 3 — Selatan',
-      routeId: 't_r3_selatan',
-      rute: 'Terminal Giwangan – Purawisata – Jokteng Kulon – Ngabean',
-      jam: '05.30 – 20.30 WIB',
-      info: 'Tiap 10–15 mnt • ±20 mnt'
-    },
-    {
-      koridor: 'Ring 2 — Feeder',
-      routeId: 't_r2_feeder',
-      rute: 'Abu Bakar Ali – Ngabean – Purawisata',
-      jam: '06.00 – 21.00 WIB',
-      info: 'Tiap 10–15 mnt • ±15 mnt'
-    },
-    {
-      koridor: 'Ring 1 — EV',
-      routeId: 't_r1_ev',
-      rute: 'Abu Bakar Ali – Alun-Alun Utara – Keraton – Alkid – Purawisata',
-      jam: '08.00 – 17.00 WIB',
-      info: 'Tiap 15–25 mnt • ±18 mnt'
-    }
+    { koridor: 'Ring 3 — Utara', routeId: 't_r3_utara', rute: 'Terminal Jombor – RA Monjali – Area Parkir STIE – Abu Bakar Ali', jam: '05.30 – 20.30 WIB', info: 'Tiap 12–15 mnt • ±25 mnt' },
+    { koridor: 'Ring 3 — Barat', routeId: 't_r3_barat', rute: 'RA Ambarketawang – Drop-off Ngabean', jam: '05.30 – 20.30 WIB', info: 'Tiap 15 mnt • ±18 mnt' },
+    { koridor: 'Ring 3 — Timur', routeId: 't_r3_timur', rute: 'Stasiun Maguwo – JEC – Gembira Loka – Drop-off Purawisata', jam: '05.30 – 20.30 WIB', info: 'Tiap 12–15 mnt • ±28 mnt' },
+    { koridor: 'Ring 3 — Selatan', routeId: 't_r3_selatan', rute: 'Terminal Giwangan – Purawisata – Jokteng Kulon – Ngabean', jam: '05.30 – 20.30 WIB', info: 'Tiap 10–15 mnt • ±20 mnt' },
+    { koridor: 'Ring 2 — Feeder', routeId: 't_r2_feeder', rute: 'Abu Bakar Ali – Ngabean – Purawisata', jam: '06.00 – 21.00 WIB', info: 'Tiap 10–15 mnt • ±15 mnt' },
+    { koridor: 'Ring 1 — EV', routeId: 't_r1_ev', rute: 'Abu Bakar Ali – Alun-Alun Utara – Keraton – Alkid – Purawisata', jam: '08.00 – 17.00 WIB', info: 'Tiap 15–25 mnt • ±18 mnt' }
   ];
 
   const dashBusTable = document.getElementById('dashBusScheduleTable');
@@ -625,6 +551,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Muat default: Jalan Kaki
   renderMode('walking');
 
   // === 7. INFO HALTE SAAT QR DIPINDAI ===
@@ -636,23 +563,33 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   const halteInfoModal = document.getElementById('halteInfoModal');
-  document.getElementById('halteInfoCloseBtn').addEventListener('click', () => halteInfoModal.classList.remove('open'));
+  const halteInfoCloseBtn = document.getElementById('halteInfoCloseBtn');
+  if (halteInfoCloseBtn && halteInfoModal) {
+    halteInfoCloseBtn.addEventListener('click', () => halteInfoModal.classList.remove('open'));
+  }
 
   function showHalteInfoById(halteId) {
     const halte = HALTES.find(h => h.id === halteId);
     if (!halte) return;
     const detail = HALTE_DETAILS[halte.id] || { nearby: 'Kawasan Jeron Beteng', routeId: 'w1' };
-    document.getElementById('hiTitle').textContent = halte.name;
-    document.getElementById('hiFacilities').innerHTML = `<b>Fasilitas:</b> ${halte.facilities}`;
-    document.getElementById('hiNearby').textContent = detail.nearby;
+    const hiTitle = document.getElementById('hiTitle');
+    const hiFacilities = document.getElementById('hiFacilities');
+    const hiNearby = document.getElementById('hiNearby');
+    const hiNavBtn = document.getElementById('hiNavBtn');
+
+    if (hiTitle) hiTitle.textContent = halte.name;
+    if (hiFacilities) hiFacilities.innerHTML = `<b>Fasilitas:</b> ${halte.facilities}`;
+    if (hiNearby) hiNearby.textContent = detail.nearby;
     openMapView();
     setTimeout(() => map.flyTo(halte.coords, 18), 200);
-    halteInfoModal.classList.add('open');
-    document.getElementById('hiNavBtn').onclick = () => {
-      halteInfoModal.classList.remove('open');
-      const targetRoute = ROUTES.walking.find(r => r.id === detail.routeId);
-      if (targetRoute) startGmapNavigation(targetRoute);
-    };
+    if (halteInfoModal) halteInfoModal.classList.add('open');
+    if (hiNavBtn) {
+      hiNavBtn.onclick = () => {
+        if (halteInfoModal) halteInfoModal.classList.remove('open');
+        const targetRoute = ROUTES.walking.find(r => r.id === detail.routeId);
+        if (targetRoute) startGmapNavigation(targetRoute);
+      };
+    }
   }
 
   const urlParams = new URLSearchParams(window.location.search);
