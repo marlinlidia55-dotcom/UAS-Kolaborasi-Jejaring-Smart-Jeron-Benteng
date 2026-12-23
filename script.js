@@ -66,10 +66,6 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 'w9', title: 'Museum Sonobudoyo → Alun-Alun Utara → Keraton', profile: 'foot', distance: '~600 m', duration: '~8 mnt', traffic: 'Jalur utara', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8022, 110.3639], [-7.8035, 110.3643], [-7.8054, 110.3642]] },
       { id: 'w10', title: 'Taman Sari → Sumur Gumuling → Plengkung Wijilan', profile: 'foot', distance: '~1,6 km', duration: '~21 mnt', traffic: 'Gang permukiman', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8101, 110.3593], [-7.8089, 110.3582], [-7.8074, 110.3663]] }
     ],
-    driving: [
-      { id: 'd1', title: 'Keraton → Alun-Alun Kidul (Pembanding)', profile: 'driving', distance: '~1,5 km', duration: '~6 mnt', traffic: 'Akses terbatas', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8054, 110.3642], [-7.8119, 110.3632]] },
-      { id: 'd2', title: 'Halte Senopati → Keraton (Pembanding)', profile: 'driving', distance: '~1,4 km', duration: '~5 mnt', traffic: 'Akses terbatas', isLow: false, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8014, 110.3672], [-7.8054, 110.3642]] }
-    ],
     transit: [
       { id: 't_r3_utara', title: 'Ring 3 Utara: Jombor → Monjali → STIE → Abu Bakar Ali', profile: 'driving', distance: '~8,5 km', duration: '~25 mnt', durationMin: 25, traffic: 'Penyangga Utara → ABA', isLow: true, color: '#2c4c3e', outline: '#1b3026', stops: ['Terminal Jombor', 'RA Monjali', 'Area Parkir STIE', 'Abu Bakar Ali (Drop-off)'], waypoints: [[-7.7466, 110.3620], [-7.7524, 110.3688], [-7.7556, 110.3910], [-7.7894, 110.3662]] },
       { id: 't_r3_barat', title: 'Ring 3 Barat: RA Ambarketawang → Ngabean', profile: 'driving', distance: '~5,8 km', duration: '~18 mnt', durationMin: 18, traffic: 'Penyangga Barat → Ngabean', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['RA Ambarketawang', 'Terminal Ngabean (Drop-off)'], waypoints: [[-7.8017, 110.3204], [-7.8027, 110.3563]] },
@@ -79,7 +75,61 @@ document.addEventListener('DOMContentLoaded', function () {
       { id: 't_r1_ev', title: 'Ring 1 EV: Abu Bakar Ali → Keraton → Alkid → Purawisata', profile: 'driving', distance: '~4,6 km', duration: '~18 mnt', durationMin: 18, traffic: '08.00–17.00 • Bus Listrik', isLow: true, color: '#059669', outline: '#065f46', stops: ['Abu Bakar Ali', 'Alun-Alun Utara', 'Keraton', 'Alun-Alun Kidul', 'TPB Purawisata'], waypoints: [[-7.7894, 110.3662], [-7.8035, 110.3643], [-7.8054, 110.3642], [-7.8119, 110.3632], [-7.8124, 110.3698]] }
     ],
     cycling: [
-      { id: 'c1', title: 'Jalur Sepeda Kawasan', profile: 'bike', distance: '~2,1 km', duration: '~11 mnt', traffic: 'Lancar • bebas asap', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8054, 110.3642], [-7.8101, 110.3593], [-7.8119, 110.3632]] }
+      {
+        id: 'c1',
+        title: 'Tilik Jeron Beteng (Rute Resmi Pemkot): Pasar Pakuncen → Ketanggungan → Sindurejan → Suryodiningratan → Magangan → Pasar Ngasem',
+        profile: 'bike',
+        distance: '~8,6 km',
+        duration: '~35 mnt',
+        traffic: 'Rute wisata sepeda resmi',
+        isLow: true,
+        color: '#2c4c3e',
+        outline: '#1b3026',
+        waypoints: [
+          [-7.7988, 110.3526],
+          [-7.8035, 110.3518],
+          [-7.8082, 110.3522],
+          [-7.8147, 110.3568],
+          [-7.8088, 110.3645],
+          [-7.8068, 110.3585]
+        ]
+      },
+      {
+        id: 'c2',
+        title: 'Sumbu Filosofi & Heritage: Malioboro → Titik Nol → Keraton → Alun-Alun Kidul → Taman Sari → Plengkung Gading',
+        profile: 'bike',
+        distance: '~4,8 km',
+        duration: '~22 mnt',
+        traffic: 'Koridor wisata & sejarah',
+        isLow: true,
+        color: '#0f766e',
+        outline: '#115e59',
+        waypoints: [
+          [-7.7926, 110.3658],
+          [-7.8012, 110.3648],
+          [-7.8054, 110.3642],
+          [-7.8119, 110.3632],
+          [-7.8101, 110.3593],
+          [-7.8134, 110.3631]
+        ]
+      },
+      {
+        id: 'c3',
+        title: 'Putaran Santai Dalam Benteng: Keraton → Taman Sari → Alun-Alun Kidul',
+        profile: 'bike',
+        distance: '~2,6 km',
+        duration: '~14 mnt',
+        traffic: 'Ramah pemula • bebas asap',
+        isLow: true,
+        color: '#a66a1d',
+        outline: '#6e4510',
+        waypoints: [
+          [-7.8054, 110.3642],
+          [-7.8101, 110.3593],
+          [-7.8119, 110.3632],
+          [-7.8054, 110.3642]
+        ]
+      }
     ]
   };
 
@@ -468,9 +518,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const savedCo2 = Math.round(distKm * 170);
       const co2Badge = (safeMode === 'walking' || safeMode === 'cycling')
         ? `<div style="font-size:10.5px;color:#2c4c3e;margin-top:5px;">Hemat sekitar <b>${savedCo2} g CO₂</b> dibanding naik mobil</div>`
-        : (safeMode === 'transit'
-          ? `<div style="font-size:10.5px;color:#4c3f7a;margin-top:5px;">Klik <b>Simulasi</b> untuk lihat hitung mundur halte</div>`
-          : `<div style="font-size:10.5px;color:#8b4a2b;margin-top:5px;">Perkiraan emisi mobil: <b>±${savedCo2} g CO₂</b> (170 g/km)</div>`);
+        : `<div style="font-size:10.5px;color:#4c3f7a;margin-top:5px;">Klik <b>Simulasi</b> untuk lihat hitung mundur halte</div>`;
 
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
@@ -479,7 +527,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
         <span class="pill ${r.isLow ? 'pill-low' : 'pill-high'}">${r.traffic}</span>
         ${co2Badge}
-        <button class="btn-start-nav">${safeMode === 'transit' ? 'Simulasi Perjalanan Bus' : 'Lihat Arah'}</button>
+        <button class="btn-start-nav">${safeMode === 'transit' ? 'Perjalanan Bus' : 'Lihat Arah'}</button>
       `;
       const navBtn = card.querySelector('.btn-start-nav');
       if (navBtn) {
@@ -542,7 +590,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (dashBusTable) {
     BUS_SCHEDULES.forEach(s => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td><b>${s.koridor}</b></td><td>${s.rute}</td><td style="white-space:nowrap">${s.jam}</td><td><span class="pill pill-low">${s.info}</span></td><td class="col-action"><button class="link-btn">Simulasi →</button></td>`;
+      tr.innerHTML = `<td><b>${s.koridor}</b></td><td>${s.rute}</td><td style="white-space:nowrap">${s.jam}</td><td><span class="pill pill-low">${s.info}</span></td><td class="col-action"><button class="link-btn">Perjalanan Bus →</button></td>`;
       tr.querySelector('button').addEventListener('click', () => {
         const target = ROUTES.transit.find(r => r.id === s.routeId);
         if (target) startGmapNavigation(target);
