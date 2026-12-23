@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Peta Jalan Kaki &amp; Bus Kawasan Jeron Beteng</title>
+  <title>Peta Jalan Kaki &amp; Bus Jeron Beteng</title>
 
   <!-- Library Peta & QR -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -18,13 +18,13 @@
 </head>
 <body>
 
-  <!-- Kepala Halaman -->
+  <!-- Navigasi Atas -->
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">JB</div>
       <div class="brand-text">
         <b>Jeron Beteng — Jalur Rendah Emisi</b>
-        <span>Panduan jalan kaki, sepeda &amp; bus di Yogyakarta</span>
+        <span>Peta jalan kaki, sepeda &amp; bus di Yogyakarta</span>
       </div>
     </div>
     <nav class="view-switch" aria-label="Pilih tampilan">
@@ -39,12 +39,12 @@
 
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Kawasan Cagar Budaya Yogyakarta</p>
-          <h1>Jelajahi Jeron Beteng dengan Lebih Nyaman dan Minim Polusi</h1>
+          <p class="eyebrow">Kawasan Jeron Beteng, Yogyakarta</p>
+          <h1>Alternatif Jalan Kaki, Sepeda, dan Bus di Dalam Benteng</h1>
           <p class="lead">
-            Halaman ini dibuat untuk membantu Anda memilih jalur jalan kaki, sepeda, atau bus saat berkunjung ke
-            kawasan dalam benteng Keraton Yogyakarta. Selain rute di jalan utama, peta ini juga menunjukkan jalan pintas
-            lewat gang kampung yang biasanya lebih dekat, teduh, dan jauh dari asap kendaraan.
+            Di kawasan Jeron Beteng, pengunjung sering diarahkan lewat jalan raya utama yang padat.
+            Peta web ini dibuat sebagai alternatif supaya warga maupun wisatawan bisa memilih rute yang lebih dekat
+            lewat gang kampung, sekaligus melihat jadwal bus di sekitar benteng tanpa perlu menginstal aplikasi.
           </p>
         </div>
         <div class="hero-action">
@@ -57,12 +57,12 @@
         <div class="kpi-card">
           <div class="kpi-label">Kualitas Udara (Simulasi)</div>
           <div class="kpi-val">23,8 <span class="kpi-unit">µg/m³</span></div>
-          <div class="kpi-sub">Area dalam Keraton lebih bersih (11–14 µg/m³)</div>
+          <div class="kpi-sub">Ring 1 Inti: 11–14 µg/m³</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Usulan Halte Heritage</div>
           <div class="kpi-val">4 <span class="kpi-unit">titik</span></div>
-          <div class="kpi-sub">Bisa discan lewat kode QR</div>
+          <div class="kpi-sub">Dilengkapi kode QR</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Titik Naik &amp; Turun Bus</div>
@@ -70,16 +70,16 @@
           <div class="kpi-sub">Terminal luar, drop-off &amp; halte</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Pilihan Rute Jalan Kaki</div>
+          <div class="kpi-label">Rute Jalan Kaki</div>
           <div class="kpi-val">10 <span class="kpi-unit">jalur</span></div>
-          <div class="kpi-sub">Bisa lewat gang kampung</div>
+          <div class="kpi-sub">Memotong lewat gang kampung</div>
         </div>
       </section>
 
       <section class="section-block">
         <div class="section-head">
-          <h2>Tempat Utama yang Bisa Dikunjungi</h2>
-          <p>Tiga titik yang paling sering menjadi tujuan di dalam kawasan Jeron Beteng.</p>
+          <h2>Tujuan Utama di Kawasan Ini</h2>
+          <p>Tiga titik yang paling sering dituju di dalam benteng Keraton Yogyakarta.</p>
         </div>
         <div class="dest-grid">
           <article class="dest-card">
@@ -87,7 +87,7 @@
             <div class="dest-body">
               <span class="badge-ring">Ring 1 • Area Inti</span>
               <h3>Keraton Ngayogyakarta Hadiningrat</h3>
-              <p>Pusat budaya yang paling nyaman dijelajahi dengan berjalan kaki. Jika naik bus, halte terdekatnya adalah Halte Senopati.</p>
+              <p>Pusat kawasan budaya yang paling enak dijangkau dengan berjalan kaki. Halte Trans Jogja terdekatnya ada di Halte Senopati.</p>
               <button class="link-btn" data-fly="[-7.8054,110.3642]">Lihat di peta →</button>
             </div>
           </article>
@@ -97,7 +97,7 @@
             <div class="dest-body">
               <span class="badge-ring">Ring 2 • Area Penyangga</span>
               <h3>Kampung Wisata Taman Sari</h3>
-              <p>Bangunan bersejarah di sisi barat daya Keraton yang dikelilingi gang-gang kampung yang hidup dan mudah dilalui pejalan kaki.</p>
+              <p>Kompleks bersejarah di sisi barat daya Keraton yang dikelilingi gang kampung dan mudah ditembus pejalan kaki.</p>
               <button class="link-btn" data-fly="[-7.8101,110.3593]">Lihat di peta →</button>
             </div>
           </article>
@@ -107,7 +107,7 @@
             <div class="dest-body">
               <span class="badge-ring">Ring 3 • Akses Luar</span>
               <h3>Alun-Alun Kidul Yogyakarta</h3>
-              <p>Lapangan terbuka di selatan Keraton yang ramai untuk bersantai, bersepeda, dan berkumpul terutama dari sore hingga malam.</p>
+              <p>Lapangan terbuka di selatan Keraton yang biasa ramai untuk bersantai dan bersepeda dari sore sampai malam.</p>
               <button class="link-btn" data-fly="[-7.8119,110.3632]">Lihat di peta →</button>
             </div>
           </article>
@@ -116,8 +116,8 @@
 
       <section class="panel-box">
         <div class="section-head compact">
-          <h2>Pilihan Rute Jalan Kaki</h2>
-          <p>Rute ini mengikuti jalan nyata termasuk gang kecil agar Anda bisa berjalan lebih dekat dan tidak harus memutar lewat jalan raya.</p>
+          <h2>Daftar Rute Jalan Kaki</h2>
+          <p>Jalur di bawah mengikuti jalan asli di OpenStreetMap, termasuk gang kecil supaya tidak harus memutar lewat jalan raya.</p>
         </div>
         <div class="table-wrap">
           <table class="route-table">
@@ -125,7 +125,7 @@
               <tr>
                 <th>Rute</th>
                 <th>Jarak &amp; Waktu</th>
-                <th>Suasana Jalur</th>
+                <th>Kondisi Jalur</th>
                 <th class="col-action">Aksi</th>
               </tr>
             </thead>
@@ -137,7 +137,7 @@
       <section class="panel-box">
         <div class="section-head compact">
           <h2>Rute &amp; Jadwal Bus (Skema 3 Ring)</h2>
-          <p>Tarif acuan Trans Jogja sekitar <b>Rp2.700</b> (nontunai) atau <b>Rp3.500</b> (tunai). Bus besar berhenti di terminal luar (Ring 3) dan titik turun penumpang (Ring 2), supaya bagian dalam Keraton tetap tenang.</p>
+          <p>Tarif acuan Trans Jogja sekitar <b>Rp2.700</b> (nontunai) atau <b>Rp3.500</b> (tunai). Bus besar berhenti di terminal luar (Ring 3) dan kantong <i>drop-off</i> (Ring 2) supaya kendaraan tidak menumpuk di dalam benteng.</p>
         </div>
         <div class="table-wrap">
           <table class="route-table">
@@ -146,7 +146,7 @@
                 <th>Jalur</th>
                 <th>Rute yang Dilalui</th>
                 <th>Jam Operasi</th>
-                <th>Perkiraan Tunggu</th>
+                <th>Jeda Kedatangan</th>
                 <th class="col-action">Aksi</th>
               </tr>
             </thead>
@@ -158,8 +158,8 @@
       <!-- Matriks Aturan Zonasi LEZ -->
       <section class="panel-box">
         <div class="section-head compact">
-          <h2>Aturan Kendaraan di Tiap Zona</h2>
-          <p>Agar udara di sekitar Keraton tetap segar, kendaraan yang boleh masuk dibagi menjadi tiga lapisan wilayah.</p>
+          <h2>Pembagian Zona &amp; Aturan Kendaraan</h2>
+          <p>Area Jeron Beteng dibagi menjadi tiga ring supaya arus kendaraan di sekitar Keraton bisa dikurangi.</p>
         </div>
         <div class="table-wrap">
           <table class="route-table">
@@ -168,27 +168,27 @@
                 <th>Zona</th>
                 <th>Fungsi</th>
                 <th>Lokasi</th>
-                <th>Siapa yang Boleh Masuk?</th>
+                <th>Akses Kendaraan</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><span class="pill pill-low">Ring 1 — Inti</span></td>
-                <td>Area utama wisata &amp; budaya</td>
+                <td>Area inti budaya</td>
                 <td>Keraton, Alun-Alun Utara, Taman Sari, Alkid, Wijilan</td>
-                <td>Diutamakan pejalan kaki, sepeda, becak/andong, dan bus listrik. Mobil pribadi wisatawan diarahkan parkir di luar.</td>
+                <td>Prioritas pejalan kaki, sepeda, becak/andong, dan bus listrik. Mobil pribadi wisatawan parkir di luar.</td>
               </tr>
               <tr>
-                <td><span class="pill pill-high">Ring 2 — Titik Turun</span></td>
-                <td>Tempat pindah angkutan</td>
+                <td><span class="pill pill-high">Ring 2 — Drop-off</span></td>
+                <td>Titik pindah angkutan</td>
                 <td>Ngabean, Purawisata, Abu Bakar Ali</td>
-                <td>Tempat bus wisata menurunkan penumpang sebelum lanjut jalan kaki atau naik bus listrik kecil.</td>
+                <td>Tempat turun-naik penumpang bus sebelum lanjut jalan kaki atau naik bus listrik kecil.</td>
               </tr>
               <tr>
                 <td><span class="pill pill-high" style="background:#f1f0eb;color:#1e2421;">Ring 3 — Parkir Luar</span></td>
-                <td>Terminal &amp; parkir penyangga</td>
+                <td>Terminal &amp; penyangga</td>
                 <td>Jombor, Ambarketawang, Giwangan, Maguwo, Monjali, STIE, Gembira Loka, JEC</td>
-                <td>Bebas untuk mobil pribadi dan bus dari luar kota untuk parkir sebelum melanjutkan dengan bus kota.</td>
+                <td>Akses penuh mobil pribadi dan bus luar kota untuk parkir sebelum melanjutkan dengan bus kota.</td>
               </tr>
             </tbody>
           </table>
@@ -198,48 +198,52 @@
       <!-- Perbandingan Standar Kualitas Udara (PM2.5) -->
       <section class="panel-box">
         <div class="section-head compact">
-          <h2>Perbandingan Udara dengan Standar Kesehatan</h2>
-          <p>Angka simulasi kualitas udara (PM<sub>2.5</sub>) di kawasan ini dibandingkan dengan batas aman harian dari WHO dan pemerintah Indonesia.</p>
+          <h2>Perbandingan Data Udara (PM<sub>2.5</sub>)</h2>
+          <p>Angka simulasi di peta disandingkan dengan batas harian dari WHO dan baku mutu nasional Indonesia.</p>
         </div>
         <div class="table-wrap">
           <table class="route-table">
             <thead>
               <tr>
-                <th>Lokasi / Standar</th>
-                <th>Angka PM<sub>2.5</sub></th>
-                <th>Kondisi</th>
-                <th>Artinya bagi Pengguna</th>
+                <th>Lokasi / Acuan</th>
+                <th>Nilai PM<sub>2.5</sub></th>
+                <th>Status</th>
+                <th>Keterangan</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><b>Area Inti Ring 1 (Simulasi)</b></td>
                 <td>11–14 µg/m³</td>
-                <td><span class="pill pill-low">Sangat Baik</span></td>
-                <td>Udara terasa lebih bersih karena sedikit kendaraan bermotor yang lewat.</td>
+                <td><span class="pill pill-low">Di bawah WHO</span></td>
+                <td>Lebih bersih karena volume kendaraan bermotor rendah.</td>
               </tr>
               <tr>
-                <td><b>Batas Aman WHO (24 jam)</b></td>
+                <td><b>Pedoman WHO (24 jam)</b></td>
                 <td>15 µg/m³</td>
                 <td><span class="pill pill-high" style="background:#f1f0eb;color:#1e2421;">Acuan Dunia</span></td>
-                <td>Angka batas sehat yang dianjurkan badan kesehatan dunia.</td>
+                <td>Batas harian yang direkomendasikan WHO.</td>
               </tr>
               <tr>
                 <td><b>Rata-rata Kawasan (Simulasi)</b></td>
                 <td>23,8 µg/m³</td>
-                <td><span class="pill pill-high">Di Atas WHO</span></td>
-                <td>Lebih tinggi dari batas WHO karena masih banyak kendaraan menumpuk di sekitar benteng.</td>
+                <td><span class="pill pill-high">Di atas WHO</span></td>
+                <td>Melebihi batas WHO akibat tekanan arus kendaraan di sekitar benteng.</td>
               </tr>
               <tr>
-                <td><b>Batas Nasional (24 jam)</b></td>
+                <td><b>Baku Mutu Nasional (24 jam)</b></td>
                 <td>65 µg/m³</td>
-                <td><span class="pill pill-low">Masih Aman</span></td>
-                <td>Masih di bawah batas aturan Indonesia, tetapi tetap perlu dikurangi agar lebih nyaman.</td>
+                <td><span class="pill pill-low">Di bawah batas</span></td>
+                <td>Masih di bawah batas nasional Indonesia, namun tetap perlu ditekan.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
+
+      <footer class="dash-footer">
+        <p><b>Catatan:</b> Data jalan dan gang diambil dari <i>OpenStreetMap</i>. Tarif (Rp2.700 nontunai / Rp3.500 tunai) dan jam layanan mengacu pada pola operasional umum Trans Jogja dan bus listrik di Yogyakarta, sedangkan rute 3 Ring, pembacaan PM<sub>2.5</sub>, empat Halte Heritage (H1–H4), serta hitung mundur kedatangan bus masih berupa data simulasi untuk keperluan kajian akademik. Hitungan kasar hemat CO<sub>2</sub> memakai asumsi mobil bensin perkotaan 170 g CO<sub>2</sub>/km.</p>
+      </footer>
     </div>
   </main>
 
@@ -252,7 +256,7 @@
       <div class="gmap-turn-icon"><i id="gmapTurnIcon" class="fa-solid fa-arrow-up"></i></div>
       <div class="gmap-turn-text">
         <b id="gmapTurnInstruction">Menyiapkan rute...</b>
-        <span id="gmapTurnSub">Mengikuti jalan asli</span>
+        <span id="gmapTurnSub">Mengikuti jaringan jalan</span>
       </div>
     </div>
 
@@ -279,7 +283,7 @@
       <div class="sidebar-body">
         <div id="content-rute" class="tab-content active">
           <div>
-            <div class="section-title">Mau Naik Apa?</div>
+            <div class="section-title">Moda</div>
             <div class="mode-grid">
               <button class="mode-btn active-walking" data-mode="walking">Jalan Kaki</button>
               <button class="mode-btn" data-mode="driving">Mobil</button>
@@ -289,7 +293,7 @@
           </div>
 
           <div id="footTipBox" class="tip-box">
-            Jalur jalan kaki otomatis mencarikan jalan terdekat, termasuk lewat gang kampung yang lebih adem.
+            Jalur jalan kaki memprioritaskan rute terdekat termasuk lewat gang kampung yang ada di OpenStreetMap.
           </div>
 
           <div>
@@ -306,8 +310,8 @@
               <div class="checkbox-left">
                 <input type="checkbox" checked data-overlay="trafficLayer" />
                 <div>
-                  <b>Jalan Ramai / Macet</b>
-                  <span>Perkiraan ruas yang padat</span>
+                  <b>Ruas Padat</b>
+                  <span>Simulasi jalan ramai</span>
                 </div>
               </div>
               <span class="swatch-line"></span>
@@ -316,25 +320,25 @@
         </div>
 
         <div id="content-lingkungan" class="tab-content">
-          <div class="section-title">Pembagian Zona</div>
+          <div class="section-title">Batas Ring</div>
           <label class="checkbox-row">
             <div class="checkbox-left">
               <input type="checkbox" checked data-zone="ring1" />
-              <div><b>Ring 1 — Inti Keraton</b><span>Utama untuk pejalan kaki</span></div>
+              <div><b>Ring 1 — Inti Keraton</b><span>Prioritas pejalan kaki</span></div>
             </div>
             <span class="swatch swatch-r1"></span>
           </label>
           <label class="checkbox-row">
             <div class="checkbox-left">
               <input type="checkbox" checked data-zone="ring2" />
-              <div><b>Ring 2 — Penyangga</b><span>Titik pindah angkutan</span></div>
+              <div><b>Ring 2 — Drop-off</b><span>Titik pindah angkutan</span></div>
             </div>
             <span class="swatch swatch-r2"></span>
           </label>
           <label class="checkbox-row">
             <div class="checkbox-left">
               <input type="checkbox" checked data-zone="ring3" />
-              <div><b>Ring 3 — Akses Luar</b><span>Terminal &amp; parkir luar</span></div>
+              <div><b>Ring 3 — Parkir Luar</b><span>Terminal &amp; penyangga</span></div>
             </div>
             <span class="swatch swatch-r3"></span>
           </label>
