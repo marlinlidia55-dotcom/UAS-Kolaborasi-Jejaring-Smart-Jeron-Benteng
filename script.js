@@ -25,12 +25,10 @@ document.addEventListener('DOMContentLoaded', function () {
     { name: 'Alun-Alun Kidul', coords: [-7.8118, 110.3632], pm25: 49, color: '#9e2a2b' }
   ];
 
-  // Simpul Ring 2 (Drop-off), Ring 3 (Parkir Luar), dan Halte + Jadwal Kedatangan (Simulasi)
   const BUS_STOPS = [
     { name: 'Terminal Ngabean (Drop-off)', coords: [-7.8027, 110.3563], note: 'Ring 2 • Drop-off Barat', nextArrival: '±6 mnt (Ring 3 Barat / Feeder)', schedule: 'Tiap 10–15 mnt (05.30–20.30 WIB)' },
     { name: 'TPB Katamso 1 Purawisata (Drop-off)', coords: [-7.8124, 110.3698], note: 'Ring 2 • Drop-off Timur/Selatan', nextArrival: '±4 mnt (Ring 3 Timur / EV)', schedule: 'Tiap 10–15 mnt (05.30–20.30 WIB)' },
     { name: 'Abu Bakar Ali (Drop-off)', coords: [-7.7894, 110.3662], note: 'Ring 2 • Drop-off Utara', nextArrival: '±8 mnt (Ring 3 Utara / EV)', schedule: 'Tiap 10–15 mnt (05.30–21.00 WIB)' },
-
     { name: 'Terminal Jombor', coords: [-7.7466, 110.3620], note: 'Ring 3 • Penyangga Utara', nextArrival: '±5 mnt (Koridor Utara → ABA)', schedule: 'Tiap 12–15 mnt (05.30–20.30 WIB)' },
     { name: 'RA Monjali', coords: [-7.7524, 110.3688], note: 'Ring 3 • Penyangga Utara', nextArrival: '±9 mnt (Koridor Utara → ABA)', schedule: 'Tiap 12–15 mnt (05.30–20.30 WIB)' },
     { name: 'Area Parkir STIE', coords: [-7.7556, 110.3910], note: 'Ring 3 • Penyangga Utara', nextArrival: '±11 mnt (Koridor Utara → ABA)', schedule: 'Tiap 12–15 mnt (05.30–20.30 WIB)' },
@@ -39,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function () {
     { name: 'JEC (Jogja Expo Center)', coords: [-7.7984, 110.4027], note: 'Ring 3 • Penyangga Timur', nextArrival: '±6 mnt (Koridor Timur → Purawisata)', schedule: 'Tiap 12–15 mnt (05.30–20.30 WIB)' },
     { name: 'Gembira Loka', coords: [-7.8062, 110.3967], note: 'Ring 3 • Penyangga Timur', nextArrival: '±4 mnt (Koridor Timur → Purawisata)', schedule: 'Tiap 12–15 mnt (05.30–20.30 WIB)' },
     { name: 'Terminal Giwangan', coords: [-7.8342, 110.3926], note: 'Ring 3 • Penyangga Selatan', nextArrival: '±8 mnt (Koridor Selatan → Ngabean)', schedule: 'Tiap 10–15 mnt (05.30–20.30 WIB)' },
-
     { name: 'Halte KHA Dahlan 1', coords: [-7.8012, 110.3587], note: 'Jl. KH. Ahmad Dahlan No. 60 • 05.29–22.00', nextArrival: '±5 mnt', schedule: 'Tiap 10–15 mnt' },
     { name: 'Halte Senopati', coords: [-7.8014, 110.3672], note: 'Prawirodirjan • Terdekat ke Keraton', nextArrival: '±7 mnt', schedule: 'Tiap 10–15 mnt' },
     { name: 'Halte Jokteng Wetan', coords: [-7.8152, 110.3692], note: 'Jl. Kolonel Sugiyono • 06.00–22.00', nextArrival: '±6 mnt', schedule: 'Tiap 10–15 mnt' },
@@ -57,79 +54,27 @@ document.addEventListener('DOMContentLoaded', function () {
     walking: [
       { id: 'w1', title: 'Halte Senopati → Keraton', profile: 'foot', distance: '~750 m', duration: '~10 mnt', traffic: 'Jalur pedestrian', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8014, 110.3672], [-7.8054, 110.3642]] },
       { id: 'w2', title: 'Keraton → Alun-Alun Kidul', profile: 'foot', distance: '~1,1 km', duration: '~14 mnt', traffic: 'Lewat gang kampung', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8054, 110.3642], [-7.8119, 110.3632]] },
-      { id: 'w3', title: 'Keraton → Taman Sari → Alun-Alun Kidul', profile: 'foot', distance: '~1,4 km', duration: '~18 mnt', traffic: 'Gang Taman Sari', isLow: true, color: '#8b4a2b', outline: '#582e1a', waypoints: [[-7.8054, 110.3642], [-7.8101, 110.3593], [-7.8119, 110.3632]] },
+      { id: 'w3', title: 'Keraton → Taman Sari → Alun-Alun Kidul', profile: 'foot', distance: '~1,4 km', duration: '~18 mnt', traffic: 'Gang Taman Sari', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8054, 110.3642], [-7.8101, 110.3593], [-7.8119, 110.3632]] },
       { id: 'w4', title: 'Terminal Ngabean → Taman Sari', profile: 'foot', distance: '~1,1 km', duration: '~14 mnt', traffic: 'Lewat gang Ngasem', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8027, 110.3563], [-7.8101, 110.3593]] },
-      { id: 'w5', title: 'TPB Katamso 1 → Alun-Alun Kidul', profile: 'foot', distance: '~850 m', duration: '~11 mnt', traffic: 'Lewat gang Langenastran', isLow: true, color: '#4c3f7a', outline: '#2f264f', waypoints: [[-7.8124, 110.3698], [-7.8119, 110.3632]] },
-      { id: 'w6', title: 'Jokteng Kulon → Alkid → Wijilan', profile: 'foot', distance: '~1,8 km', duration: '~22 mnt', traffic: 'Lintas selatan / Gading', isLow: true, color: '#a66a1d', outline: '#6e4510', waypoints: [[-7.8147, 110.3568], [-7.8119, 110.3632], [-7.8074, 110.3663]] },
+      { id: 'w5', title: 'TPB Katamso 1 → Alun-Alun Kidul', profile: 'foot', distance: '~850 m', duration: '~11 mnt', traffic: 'Lewat gang Langenastran', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8124, 110.3698], [-7.8119, 110.3632]] },
+      { id: 'w6', title: 'Jokteng Kulon → Alkid → Wijilan', profile: 'foot', distance: '~1,8 km', duration: '~22 mnt', traffic: 'Lintas selatan / Gading', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8147, 110.3568], [-7.8119, 110.3632], [-7.8074, 110.3663]] },
       { id: 'w7', title: 'Halte KHA Dahlan 1 → Pasar Ngasem → Keraton', profile: 'foot', distance: '~1,5 km', duration: '~19 mnt', traffic: 'Ramai saat jam pasar', isLow: false, color: '#9e2a2b', outline: '#641819', waypoints: [[-7.8012, 110.3587], [-7.8068, 110.3585], [-7.8054, 110.3642]] },
       { id: 'w8', title: 'Halte Jokteng Wetan → Plengkung Nirbaya → Alkid', profile: 'foot', distance: '~1,1 km', duration: '~14 mnt', traffic: 'Akses tenggara / Gading', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8152, 110.3692], [-7.8134, 110.3631], [-7.8119, 110.3632]] },
       { id: 'w9', title: 'Museum Sonobudoyo → Alun-Alun Utara → Keraton', profile: 'foot', distance: '~600 m', duration: '~8 mnt', traffic: 'Jalur utara', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8022, 110.3639], [-7.8035, 110.3643], [-7.8054, 110.3642]] },
       { id: 'w10', title: 'Taman Sari → Sumur Gumuling → Plengkung Wijilan', profile: 'foot', distance: '~1,6 km', duration: '~21 mnt', traffic: 'Gang permukiman', isLow: true, color: '#2c4c3e', outline: '#1b3026', waypoints: [[-7.8101, 110.3593], [-7.8089, 110.3582], [-7.8074, 110.3663]] }
     ],
     transit: [
-      { id: 't_r3_utara', title: 'Ring 3 Utara: Jombor → Monjali → STIE → Abu Bakar Ali', profile: 'driving', distance: '~8,5 km', duration: '~25 mnt', durationMin: 25, traffic: 'Penyangga Utara → ABA', isLow: true, color: '#2c4c3e', outline: '#1b3026', stops: ['Terminal Jombor', 'RA Monjali', 'Area Parkir STIE', 'Abu Bakar Ali (Drop-off)'], waypoints: [[-7.7466, 110.3620], [-7.7524, 110.3688], [-7.7556, 110.3910], [-7.7894, 110.3662]] },
+      { id: 't_r3_utara', title: 'Ring 3 Utara: Jombor → Monjali → STIE → Abu Bakar Ali', profile: 'driving', distance: '~8,5 km', duration: '~25 mnt', durationMin: 25, traffic: 'Penyangga Utara → ABA', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['Terminal Jombor', 'RA Monjali', 'Area Parkir STIE', 'Abu Bakar Ali (Drop-off)'], waypoints: [[-7.7466, 110.3620], [-7.7524, 110.3688], [-7.7556, 110.3910], [-7.7894, 110.3662]] },
       { id: 't_r3_barat', title: 'Ring 3 Barat: RA Ambarketawang → Ngabean', profile: 'driving', distance: '~5,8 km', duration: '~18 mnt', durationMin: 18, traffic: 'Penyangga Barat → Ngabean', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['RA Ambarketawang', 'Terminal Ngabean (Drop-off)'], waypoints: [[-7.8017, 110.3204], [-7.8027, 110.3563]] },
-      { id: 't_r3_timur', title: 'Ring 3 Timur: Maguwo → JEC → Gembira Loka → Purawisata', profile: 'driving', distance: '~9,2 km', duration: '~28 mnt', durationMin: 28, traffic: 'Penyangga Timur → Purawisata', isLow: true, color: '#8b4a2b', outline: '#582e1a', stops: ['Stasiun Maguwo', 'JEC (Jogja Expo Center)', 'Gembira Loka', 'TPB Purawisata (Drop-off)'], waypoints: [[-7.7867, 110.4288], [-7.7984, 110.4027], [-7.8062, 110.3967], [-7.8124, 110.3698]] },
-      { id: 't_r3_selatan', title: 'Ring 3 Selatan: Giwangan → Purawisata → Ngabean', profile: 'driving', distance: '~6,4 km', duration: '~20 mnt', durationMin: 20, traffic: 'Penyangga Selatan → Ngabean', isLow: true, color: '#a66a1d', outline: '#6e4510', stops: ['Terminal Giwangan', 'TPB Purawisata (Drop-off)', 'Jokteng Kulon', 'Terminal Ngabean (Drop-off)'], waypoints: [[-7.8342, 110.3926], [-7.8124, 110.3698], [-7.8147, 110.3568], [-7.8027, 110.3563]] },
-      { id: 't_r2_feeder', title: 'Ring 2 Feeder: Abu Bakar Ali → Ngabean → Purawisata', profile: 'driving', distance: '~4,8 km', duration: '~15 mnt', durationMin: 15, traffic: 'Penghubung 3 Drop-off', isLow: true, color: '#0f766e', outline: '#115e59', stops: ['Abu Bakar Ali (Drop-off)', 'Terminal Ngabean (Drop-off)', 'TPB Purawisata (Drop-off)'], waypoints: [[-7.7894, 110.3662], [-7.8027, 110.3563], [-7.8124, 110.3698]] },
+      { id: 't_r3_timur', title: 'Ring 3 Timur: Maguwo → JEC → Gembira Loka → Purawisata', profile: 'driving', distance: '~9,2 km', duration: '~28 mnt', durationMin: 28, traffic: 'Penyangga Timur → Purawisata', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['Stasiun Maguwo', 'JEC (Jogja Expo Center)', 'Gembira Loka', 'TPB Purawisata (Drop-off)'], waypoints: [[-7.7867, 110.4288], [-7.7984, 110.4027], [-7.8062, 110.3967], [-7.8124, 110.3698]] },
+      { id: 't_r3_selatan', title: 'Ring 3 Selatan: Giwangan → Purawisata → Ngabean', profile: 'driving', distance: '~6,4 km', duration: '~20 mnt', durationMin: 20, traffic: 'Penyangga Selatan → Ngabean', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['Terminal Giwangan', 'TPB Purawisata (Drop-off)', 'Jokteng Kulon', 'Terminal Ngabean (Drop-off)'], waypoints: [[-7.8342, 110.3926], [-7.8124, 110.3698], [-7.8147, 110.3568], [-7.8027, 110.3563]] },
+      { id: 't_r2_feeder', title: 'Ring 2 Feeder: Abu Bakar Ali → Ngabean → Purawisata', profile: 'driving', distance: '~4,8 km', duration: '~15 mnt', durationMin: 15, traffic: 'Penghubung 3 Drop-off', isLow: true, color: '#4c3f7a', outline: '#2f264f', stops: ['Abu Bakar Ali (Drop-off)', 'Terminal Ngabean (Drop-off)', 'TPB Purawisata (Drop-off)'], waypoints: [[-7.7894, 110.3662], [-7.8027, 110.3563], [-7.8124, 110.3698]] },
       { id: 't_r1_ev', title: 'Ring 1 EV: Abu Bakar Ali → Keraton → Alkid → Purawisata', profile: 'driving', distance: '~4,6 km', duration: '~18 mnt', durationMin: 18, traffic: '08.00–17.00 • Bus Listrik', isLow: true, color: '#059669', outline: '#065f46', stops: ['Abu Bakar Ali', 'Alun-Alun Utara', 'Keraton', 'Alun-Alun Kidul', 'TPB Purawisata'], waypoints: [[-7.7894, 110.3662], [-7.8035, 110.3643], [-7.8054, 110.3642], [-7.8119, 110.3632], [-7.8124, 110.3698]] }
     ],
     cycling: [
-      {
-        id: 'c1',
-        title: 'Tilik Jeron Beteng (Rute Resmi Pemkot): Pasar Pakuncen → Ketanggungan → Sindurejan → Suryodiningratan → Magangan → Pasar Ngasem',
-        profile: 'bike',
-        distance: '~8,6 km',
-        duration: '~35 mnt',
-        traffic: 'Rute wisata sepeda resmi',
-        isLow: true,
-        color: '#2c4c3e',
-        outline: '#1b3026',
-        waypoints: [
-          [-7.7988, 110.3526],
-          [-7.8035, 110.3518],
-          [-7.8082, 110.3522],
-          [-7.8147, 110.3568],
-          [-7.8088, 110.3645],
-          [-7.8068, 110.3585]
-        ]
-      },
-      {
-        id: 'c2',
-        title: 'Sumbu Filosofi & Heritage: Malioboro → Titik Nol → Keraton → Alun-Alun Kidul → Taman Sari → Plengkung Gading',
-        profile: 'bike',
-        distance: '~4,8 km',
-        duration: '~22 mnt',
-        traffic: 'Koridor wisata & sejarah',
-        isLow: true,
-        color: '#0f766e',
-        outline: '#115e59',
-        waypoints: [
-          [-7.7926, 110.3658],
-          [-7.8012, 110.3648],
-          [-7.8054, 110.3642],
-          [-7.8119, 110.3632],
-          [-7.8101, 110.3593],
-          [-7.8134, 110.3631]
-        ]
-      },
-      {
-        id: 'c3',
-        title: 'Putaran Santai Dalam Benteng: Keraton → Taman Sari → Alun-Alun Kidul',
-        profile: 'bike',
-        distance: '~2,6 km',
-        duration: '~14 mnt',
-        traffic: 'Ramah pemula • bebas asap',
-        isLow: true,
-        color: '#a66a1d',
-        outline: '#6e4510',
-        waypoints: [
-          [-7.8054, 110.3642],
-          [-7.8101, 110.3593],
-          [-7.8119, 110.3632],
-          [-7.8054, 110.3642]
-        ]
-      }
+      { id: 'c1', title: 'Tilik Jeron Beteng (Rute Resmi Pemkot): Pasar Pakuncen → Ketanggungan → Sindurejan → Suryodiningratan → Magangan → Pasar Ngasem', profile: 'bike', distance: '~8,6 km', duration: '~35 mnt', traffic: 'Rute wisata sepeda resmi', isLow: true, color: '#0f766e', outline: '#115e59', waypoints: [[-7.7988, 110.3526], [-7.8035, 110.3518], [-7.8082, 110.3522], [-7.8147, 110.3568], [-7.8088, 110.3645], [-7.8068, 110.3585]] },
+      { id: 'c2', title: 'Sumbu Filosofi & Heritage: Malioboro → Titik Nol → Keraton → Alun-Alun Kidul → Taman Sari → Plengkung Gading', profile: 'bike', distance: '~4,8 km', duration: '~22 mnt', traffic: 'Koridor wisata & sejarah', isLow: true, color: '#0f766e', outline: '#115e59', waypoints: [[-7.7926, 110.3658], [-7.8012, 110.3648], [-7.8054, 110.3642], [-7.8119, 110.3632], [-7.8101, 110.3593], [-7.8134, 110.3631]] },
+      { id: 'c3', title: 'Putaran Santai Dalam Benteng: Keraton → Taman Sari → Alun-Alun Kidul', profile: 'bike', distance: '~2,6 km', duration: '~14 mnt', traffic: 'Ramah pemula • bebas asap', isLow: true, color: '#0f766e', outline: '#115e59', waypoints: [[-7.8054, 110.3642], [-7.8101, 110.3593], [-7.8119, 110.3632], [-7.8054, 110.3642]] }
     ]
   };
 
@@ -142,16 +87,39 @@ document.addEventListener('DOMContentLoaded', function () {
     routeObj.legs.forEach(leg => {
       if (!leg.steps) return;
       leg.steps.forEach(st => {
-        const name = st.name && st.name.trim() ? st.name : 'gang/jalan kecil';
+        const name = st.name && st.name.trim() ? st.name : 'jalan / gang kecil';
         const dist = Math.round(st.distance || 0);
         let icon = 'fa-arrow-up';
+        let label = `Lurus ${dist} m di ${name}`;
+        const type = (st.maneuver && st.maneuver.type) || '';
         const mod = (st.maneuver && st.maneuver.modifier) || '';
-        if (mod.includes('left')) icon = 'fa-arrow-turn-left';
-        else if (mod.includes('right')) icon = 'fa-arrow-turn-right';
-        else if (st.maneuver && st.maneuver.type === 'arrive') icon = 'fa-flag-checkered';
+
+        if (type === 'arrive') {
+          icon = 'fa-flag-checkered';
+          label = 'Sampai di tujuan';
+        } else if (type === 'depart') {
+          icon = 'fa-location-arrow';
+          label = `Mulai jalan ${dist} m menuju ${name}`;
+        } else if (mod.includes('slight left')) {
+          icon = 'fa-arrow-up';
+          label = `Belok kiri landai ${dist} m ke ${name}`;
+        } else if (mod.includes('left')) {
+          icon = 'fa-arrow-turn-left';
+          label = `Belok kiri ${dist} m ke ${name}`;
+        } else if (mod.includes('slight right')) {
+          icon = 'fa-arrow-up';
+          label = `Belok kanan landai ${dist} m ke ${name}`;
+        } else if (mod.includes('right')) {
+          icon = 'fa-arrow-turn-right';
+          label = `Belok kanan ${dist} m ke ${name}`;
+        } else if (mod.includes('uturn')) {
+          icon = 'fa-rotate-left';
+          label = `Putar balik menuju ${name}`;
+        }
+
         steps.push({
           icon,
-          text: st.maneuver && st.maneuver.type === 'arrive' ? 'Sampai di tujuan' : `${dist} m • ${name}`,
+          text: label,
           loc: st.maneuver && st.maneuver.location ? [st.maneuver.location[1], st.maneuver.location[0]] : null
         });
       });
@@ -186,7 +154,7 @@ document.addEventListener('DOMContentLoaded', function () {
         distanceText: route.distance,
         durationText: route.duration,
         durationSec: (route.durationMin || 15) * 60,
-        steps: [{ icon: 'fa-arrow-up', text: 'Offline: garis penghubung' }],
+        steps: [{ icon: 'fa-arrow-up', text: 'Offline: ikuti garis penghubung di peta' }],
         altCoords: []
       };
     }
@@ -324,7 +292,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // === 5. NAVIGASI & SIMULASI ===
+  // === 5. NAVIGASI ALA GOOGLE MAPS (JALAN KAKI, BUS, SEPEDA) ===
   function getBearing(p1, p2) {
     const lat1 = p1[0] * Math.PI / 180, lat2 = p2[0] * Math.PI / 180;
     const dLng = (p2[1] - p1[1]) * Math.PI / 180;
@@ -337,6 +305,48 @@ document.addEventListener('DOMContentLoaded', function () {
   const gmapEta = document.getElementById('gmapEtaBar');
   const btnSim = document.getElementById('btnSimToggle');
   let userMarker = null, simTimer = null, currentOsrmData = null, currentRouteObj = null;
+
+  // Bangun struktur banner atas dengan tombol daftar langkah
+  let stepsDrawer = null;
+  if (gmapTop) {
+    gmapTop.innerHTML = `
+      <div class="gmap-banner-main">
+        <div class="gmap-turn-icon"><i id="gmapTurnIcon" class="fa-solid fa-arrow-up"></i></div>
+        <div class="gmap-turn-text">
+          <b id="gmapTurnInstruction">Menyiapkan rute...</b>
+          <span id="gmapTurnSub">Mengikuti jaringan jalan</span>
+        </div>
+      </div>
+      <button type="button" id="btnToggleSteps" class="gmap-steps-toggle">Lihat Langkah</button>
+      <div id="gmapStepsDrawer" class="gmap-steps-drawer"></div>
+    `;
+    stepsDrawer = document.getElementById('gmapStepsDrawer');
+    const btnToggleSteps = document.getElementById('btnToggleSteps');
+    if (btnToggleSteps && stepsDrawer) {
+      btnToggleSteps.addEventListener('click', () => {
+        const isOpen = stepsDrawer.classList.toggle('open');
+        btnToggleSteps.textContent = isOpen ? 'Tutup Langkah' : 'Lihat Langkah';
+      });
+    }
+  }
+
+  function renderStepsDrawer(route, osrm, activeIdx) {
+    if (!stepsDrawer) return;
+    const isBus = route && Array.isArray(route.stops) && route.stops.length > 1;
+    const items = isBus
+      ? route.stops.map((st, i) => ({
+          icon: i === route.stops.length - 1 ? 'fa-flag-checkered' : 'fa-bus',
+          text: i === 0 ? `Naik di ${st}` : (i === route.stops.length - 1 ? `Turun di ${st}` : `Lewati / halte ${st}`)
+        }))
+      : (osrm.steps || []);
+
+    stepsDrawer.innerHTML = items.map((it, i) => `
+      <div class="gmap-step-item ${i === activeIdx ? 'active-step' : ''}">
+        <i class="fa-solid ${it.icon}"></i>
+        <span>${it.text}</span>
+      </div>
+    `).join('');
+  }
 
   function stopSimulation() {
     if (simTimer) { clearInterval(simTimer); simTimer = null; }
@@ -367,7 +377,10 @@ document.addEventListener('DOMContentLoaded', function () {
       }).addTo(activeRouteGroup);
     }
 
+    const start = osrm.coords[0];
     const end = osrm.coords[osrm.coords.length - 1];
+    L.circleMarker(start, { radius: 6, color: '#fff', weight: 2, fillColor: route.color || '#2c4c3e', fillOpacity: 1 })
+      .bindTooltip('Titik awal').addTo(activeRouteGroup);
     L.circleMarker(end, { radius: 7, color: '#fff', weight: 2, fillColor: '#9e2a2b', fillOpacity: 1 })
       .bindTooltip('Tujuan').addTo(activeRouteGroup);
     return poly;
@@ -388,7 +401,10 @@ document.addEventListener('DOMContentLoaded', function () {
     currentRouteObj = route;
     openMapView();
     if (sidebar) sidebar.classList.add('nav-hidden');
-    if (gmapTop) gmapTop.classList.add('show');
+    if (gmapTop) {
+      gmapTop.classList.add('show');
+      gmapTop.style.background = route.color || '#2c4c3e';
+    }
     if (gmapEta) gmapEta.classList.add('show');
 
     const turnText = document.getElementById('gmapTurnInstruction');
@@ -399,7 +415,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const osrm = await fetchOsrmRoute(route);
     currentOsrmData = osrm;
     const poly = drawRoadSnappedRoute(route, osrm);
-    map.fitBounds(poly.getBounds(), { padding: [70, 70] });
+    map.fitBounds(poly.getBounds(), { padding: [90, 90] });
     placeUserDot(osrm.coords[0]);
 
     const st0 = osrm.steps[0] || { icon: 'fa-arrow-up', text: 'Ikuti jalur menuju tujuan' };
@@ -407,10 +423,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const etaTime = document.getElementById('gmapEtaTime');
     const etaSub = document.getElementById('gmapEtaSub');
 
-    if (turnIcon) turnIcon.className = 'fa-solid ' + (route.stops ? 'fa-bus' : st0.icon);
+    if (turnIcon) turnIcon.className = 'fa-solid ' + (route.stops ? 'fa-bus' : (route.profile === 'bike' ? 'fa-bicycle' : st0.icon));
     if (turnText) turnText.textContent = route.stops ? `Naik di ${route.stops[0]}` : st0.text;
     if (etaTime) etaTime.textContent = osrm.durationText;
     if (etaSub) etaSub.textContent = `${osrm.distanceText} • ${route.traffic}`;
+
+    renderStepsDrawer(route, osrm, 0);
   }
 
   if (btnSim) {
@@ -440,6 +458,8 @@ document.addEventListener('DOMContentLoaded', function () {
             : 'Sampai di tujuan';
           if (etaTime) etaTime.textContent = '0 mnt';
           if (etaSub) etaSub.textContent = 'Perjalanan selesai';
+          const lastIdx = isBusRoute ? currentRouteObj.stops.length - 1 : Math.max(0, currentOsrmData.steps.length - 1);
+          renderStepsDrawer(currentRouteObj, currentOsrmData, lastIdx);
           return;
         }
 
@@ -461,6 +481,7 @@ document.addEventListener('DOMContentLoaded', function () {
           if (turnIcon) turnIcon.className = 'fa-solid fa-bus';
           if (turnText) turnText.textContent = `Berikutnya: ${stops[nextStopIdx]} (±${minToNextStop} mnt)`;
           if (etaSub) etaSub.textContent = `Di dalam bus • ${Math.round(progress * 100)}%`;
+          renderStepsDrawer(currentRouteObj, currentOsrmData, nextStopIdx);
         } else {
           const stepIdx = Math.min(currentOsrmData.steps.length - 1, Math.floor(progress * currentOsrmData.steps.length));
           const st = currentOsrmData.steps[stepIdx];
@@ -469,6 +490,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (turnText) turnText.textContent = st.text;
           }
           if (etaSub) etaSub.textContent = `${currentOsrmData.distanceText} • ${Math.round(progress * 100)}%`;
+          renderStepsDrawer(currentRouteObj, currentOsrmData, stepIdx);
         }
 
         idx++;
@@ -483,6 +505,9 @@ document.addEventListener('DOMContentLoaded', function () {
       if (gmapTop) gmapTop.classList.remove('show');
       if (gmapEta) gmapEta.classList.remove('show');
       if (sidebar) sidebar.classList.remove('nav-hidden');
+      if (stepsDrawer) stepsDrawer.classList.remove('open');
+      const btnToggleSteps = document.getElementById('btnToggleSteps');
+      if (btnToggleSteps) btnToggleSteps.textContent = 'Lihat Langkah';
     });
   }
 
@@ -518,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const savedCo2 = Math.round(distKm * 170);
       const co2Badge = (safeMode === 'walking' || safeMode === 'cycling')
         ? `<div style="font-size:10.5px;color:#2c4c3e;margin-top:5px;">Hemat sekitar <b>${savedCo2} g CO₂</b> dibanding naik mobil</div>`
-        : `<div style="font-size:10.5px;color:#4c3f7a;margin-top:5px;">Klik <b>Simulasi</b> untuk lihat hitung mundur halte</div>`;
+        : `<div style="font-size:10.5px;color:#4c3f7a;margin-top:5px;">Klik <b>Perjalanan Bus</b> untuk lihat arah &amp; halte</div>`;
 
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px;">
@@ -599,7 +624,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Muat default: Jalan Kaki
   renderMode('walking');
 
   // === 7. INFO HALTE SAAT QR DIPINDAI ===
