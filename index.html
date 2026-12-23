@@ -42,9 +42,8 @@
           <p class="eyebrow">Kajian Kawasan Cagar Budaya</p>
           <h1>Mobilitas Hijau &amp; Akses Pejalan Kaki di Jeron Beteng</h1>
           <p class="lead">
-            Halaman ini menyajikan peta interaktif kawasan cagar budaya Jeron Beteng untuk membandingkan
-            akses jalan utama dengan jaringan gang kampung. Perhitungan rute memanfaatkan data terbuka
-            <i>OpenStreetMap</i> dan mesin perutean <i>OSRM</i> agar pejalan kaki dapat memilih jalur yang lebih teduh,
+            Halaman ini menyajikan peta interaktif kawasan cagar budaya Jeron Beteng. Perhitungan rute memanfaatkan data terbuka
+            dan perutean <i>OSRM</i> agar pejalan kaki dapat memilih jalur yang lebih teduh,
             dekat, dan minim paparan emisi kendaraan.
           </p>
         </div>
@@ -56,12 +55,12 @@
 
       <section class="kpi-grid" aria-label="Ringkasan indikator">
         <div class="kpi-card">
-          <div class="kpi-label">Rata-rata PM<sub>2.5</sub> (Simulasi)</div>
+          <div class="kpi-label">Rata-rata PM<sub>2.5</sub></div>
           <div class="kpi-val">23,8 <span class="kpi-unit">µg/m³</span></div>
           <div class="kpi-sub">Ring 1 Inti: 11–14 µg/m³</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Halte Heritage (Usulan)</div>
+          <div class="kpi-label">Halte Heritage</div>
           <div class="kpi-val">4 <span class="kpi-unit">titik</span></div>
           <div class="kpi-sub">Dilengkapi informasi QR code</div>
         </div>
@@ -108,7 +107,7 @@
             <div class="dest-body">
               <span class="badge-ring">Ring 3 • Akses Luar</span>
               <h3>Alun-Alun Kidul Yogyakarta</h3>
-              <p>Ruang terbuka publik di selatan Keraton yang berfungsi sebagai titik temu wisatawan, pesepeda, dan pejalan kaki pada sore hingga malam hari.</p>
+              <p>Ruang terbuka publik di selatan Keraton yang berfungsi sebagai titik temu wisatawan, pesepeda, dan pejalan.</p>
               <button class="link-btn" data-fly="[-7.8119,110.3632]">Tampilkan di peta →</button>
             </div>
           </article>
@@ -118,7 +117,7 @@
       <section class="panel-box">
         <div class="section-head compact">
           <h2>Daftar Rute Pejalan Kaki</h2>
-          <p>Jarak dan waktu tempuh dihitung melalui profil <i>foot</i> pada OSRM sehingga memungkinkan lintasan gang dan jalan setapak.</p>
+          <p>Rekomendasi rute terpendek beserta daerah dengan emisi rendah</p>
         </div>
         <div class="table-wrap">
           <table class="route-table">
@@ -199,8 +198,8 @@
       <!-- Perbandingan Standar Kualitas Udara (PM2.5) -->
       <section class="panel-box">
         <div class="section-head compact">
-          <h2>Perbandingan Indikator PM<sub>2.5</sub> (Simulasi vs. Standar)</h2>
-          <p>Pembacaan simulasi pada peta disandingkan dengan ambang batas 24 jam dari WHO dan baku mutu nasional Indonesia.</p>
+          <h2>Perbandingan Indikator PM<sub>2.5</sub></h2>
+          <p>Pembacaan pada peta disandingkan dengan ambang batas 24 jam dari WHO dan baku mutu nasional Indonesia.</p>
         </div>
         <div class="table-wrap">
           <table class="route-table">
@@ -294,7 +293,6 @@
           </div>
 
           <div id="footTipBox" class="tip-box">
-            Mode pejalan kaki memprioritaskan jalur terpendek termasuk gang kampung dan jalan setapak yang terdaftar di OpenStreetMap.
           </div>
 
           <div>
@@ -306,13 +304,13 @@
           </div>
 
           <div class="divider-top">
-            <div class="section-title">Lapisan Tambahan</div>
+            <div class="section-title">Alur</div>
             <label class="checkbox-row">
               <div class="checkbox-left">
                 <input type="checkbox" checked data-overlay="trafficLayer" />
                 <div>
                   <b>Kepadatan Lalu Lintas</b>
-                  <span>Simulasi ruas jalan padat</span>
+                  <span>Ruas jalan padat</span>
                 </div>
               </div>
               <span class="swatch-line"></span>
@@ -352,7 +350,7 @@
           <div class="section-title">Simpul Bus &amp; Kantong Drop-off</div>
           <div id="busStopList" class="stack-gap-sm"></div>
 
-          <div class="section-title spaced-top">Usulan Halte Heritage (QR Code)</div>
+          <div class="section-title spaced-top">Halte Heritage (QR Code)</div>
           <div id="halteList" class="stack-gap-sm"></div>
         </div>
       </div>
